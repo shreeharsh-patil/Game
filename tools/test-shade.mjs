@@ -1,12 +1,21 @@
 /** Exercise the installed cinematic against the actual bundled super base class. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
+import {parse} from '@babel/parser'
+import generator from '@babel/generator'
 import {N as Group,W as Mesh,m as Box,xt as Vec,G as Basic,_t as Torus,b as Circle,r as clone} from '../public/assets/three-JO4bes34.js'
 import {shadeMoves} from './shade-moves.mjs'
 const game=fs.readFileSync(new URL('../public/assets/main-_enmwo5C.js',import.meta.url),'utf8')
 const src=fs.readFileSync(new URL('./shade-eclipse.js',import.meta.url),'utf8')
-assert(game.includes(src)&&game.includes('shade:ShadeEclipse,'))
-const base=game.slice(game.indexOf('ou=class '),game.indexOf('function su(){'))
+const compiled=parse(game,{sourceType:'module'}).program.body;
+const custom=parse(src,{sourceType:'module'}).program.body;
+const locate=(items,name)=>items.find(n=>n.type==='ClassDeclaration'&&n.id?.name===name);
+const compact=node=>generator.default(node,{compact:true,minified:true,comments:false}).code;
+assert.equal(compact(locate(compiled,'ShadeEclipse')),compact(locate(custom,'ShadeEclipse')));
+assert.match(game,/shade:ShadeEclipse/);
+const baseNode=compiled.flatMap(n=>n.declarations??[]).find(n=>n.id?.name==='ou');
+assert(baseNode?.init);
+const base='ou='+compact(baseNode.init)+';';
 const noop=()=>{}
 const doc={createElement:()=>({getContext:()=>({createRadialGradient:()=>({addColorStop:noop}),fillRect:noop})})}
 const hooks={k:(o,k,v)=>o[k]=v,xt:.3,x:Group,C:Mesh,T:Box,O:Vec,h:Basic,pe:Torus,ge:Circle,Be:clone,

@@ -1,68 +1,57 @@
-# Sansad Showdown: customized browser game
+# Sansad Showdown: editable local game project
 
-This repository contains a playable Vite project built around a pinned, compiled
-snapshot from [FightKaro](https://fightkaro.com/) with a React UI and separately maintained custom
-fighters, moves, and local arena changes. It does **not** contain the original
-unminified engine source or the original backend.
+This project rebuilds the playable local game from recovered JavaScript and a
+React interface. The former browser bundle was the recovery input, not a build
+dependency of the editable engine. This is recovered source, not the creator’s
+original TypeScript, comments, or server project. Some internal names are still
+short where their purpose could not be established safely.
 
-## Run locally
+## Run it
 
-Use Node.js 22.12+ and npm.
+Use Node.js 22.12+.
 
 ```sh
 npm ci
-npm run dev
 npm test
+npm run dev
 npm run build
 npm run preview
 ```
 
-In the local game, use **J** to jab, **K** for a heavy attack, and **L** or **Space**
-for a super with full Shakti. Local loopback hosts keep the full roster and
-stage picker, including PCCE GOA. The existing hosted configuration shows
-the custom roster. Online matchmaking, purchases, account login, and cloud
-sync are not provided by this repository.
+`npm run game:sync` compiles the source without starting Vite. The normal build
+and dev commands run it automatically. Do not edit generated files in
+`public/assets/` or root `index.html`; they are ignored by Git and regenerated.
 
-## Where to make changes
+## Edit gameplay
 
-| Change | Edit |
+| Feature | File |
 | --- | --- |
-| Menus, controls, and HUD | React components in `src/ui/`; engine startup in `src/main.jsx` |
-| About, help, FAQ, privacy, and other information pages | React components in `src/pages/`, pre-rendered to HTML |
-| Fighter name, stats, or roster integration | The fighter's `tools/*-roster.mjs`; Deepam is in `tools/game-build/deepam-roster.mjs` |
-| Super-move animation, timing, or effects | The fighter's move file in `tools/` (for example `dhruv-encore.js`) and the associated `tools/test-*.mjs` |
-| GLB, portrait, or sound mapping | `tools/game-build/fighter-assets.mjs` and the source assets in `characters/` |
-| Stage and lighting | `tools/pcce-stage.js`, `tools/install-campus.mjs`, and `tools/game-build/visual-effects.mjs` |
-| Order of bundle integration | `tools/game-build/assemble.mjs` |
+| React screens, character select, HUD and controls | `src/ui/` and `src/GameShell.jsx` |
+| Browser game bootstrap | `src/main.jsx` and `src/engine/document.html` |
+| Combat state, CPU and ordinary move timing | `src/engine/runtime/06-move-clips-and-hit-timing.js`, `13-combat-movement-and-scene.js`, and `14-combat-loop-and-cpu.js` |
+| Fighter profiles and stats | Search `fighterProfiles` in `src/engine/runtime/` |
+| Custom supers, including Dhruv, Deepam, Kenneth and the other custom fighters | `src/engine/runtime/11-custom-fighter-supers.js` |
+| Attack input rules and move duration | `src/engine/rules/attack-rules.js` |
+| Original cinematic variants loaded on demand | `src/engine/chunks/` |
+| Arena geometry and effects | `src/engine/runtime/00-bootstrap-and-campus.js` and `01-arena-layout-and-stage-effects.js` |
+| Game stylesheet and static informational pages | `src/engine/styles/game.css` and `src/pages/` |
+| Custom models, portraits, and audio mapping | `characters/` and `tools/game-build/fighter-assets.mjs` |
 
-The React shell renders the screens once before the compiled engine starts.
-Combat, rendering, live HUD updates, and roster selection state still belong to
-the existing engine. Keep its IDs and data attributes stable when editing JSX.
+For example, edit Dhruv’s floor effects in `11-custom-fighter-supers.js`, run
+`npm test`, and refresh the preview. The generated engine and all recovered
+lazy chunks have source maps back to the actual editable files.
 
-Do not hand-edit the generated information pages under `public/`,
-`index.html`, or the two generated JS bundles under
-`public/assets/`. Make the change in an editable module, then regenerate:
+`src/engine/files.json` defines section order and the runtime URL for each
+chunk. Engine sections share the original module scope and must not be imported
+individually. Keep order when adding a section; the source assembler checks
+the entire engine as a module before emitting it. Three.js and the Draco
+decoder are vendored libraries under `public/assets/`; they are not the game
+engine. The older snapshots and patch tools are provenance and rigging
+references only; normal development does not execute the mirror installer.
 
-```sh
-npm run game:sync
-npm test
-npm run build
-git diff --stat
-```
+## Limits
 
-Commit the generated changes along with the source change. This keeps the
-published game usable without running the assembly tool at runtime. The checks
-fail if any generated file differs from the pinned input and current sources.
-The assembly step validates models and produces matching cache versions for the
-entry script, lazy import alias, and service worker. It does not read a parent
-folder, fetch the live site, or change the network protocol.
-
-The small upstream snapshot under `vendor/fightkaro/` is immutable input. The
-other upstream runtime chunks and stock media are under `public/`. Their hashed
-filenames are used by lazy imports; do not rename them. Historical rig exports
-under `characters/` are retained for editing and comparison. Only files
-selected in the fighter-assets manifest enter the custom runtime build.
-
-This separates everything we can maintain directly from the compiled engine.
-A full native refactor of the engine itself requires the original source, or
-a separate reimplementation with gameplay parity tests.
+Local character selection, stages, controls, and CPU fights run without a
+separate game server. Private APIs for sign-in, purchases, matchmaking, and
+account sync are not part of the browser source and have not been reconstructed.
+This project is kept local.

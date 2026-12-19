@@ -1,15 +1,36 @@
-import { defineConfig } from 'vite';
+import path from 'node:path';
+import {defineConfig} from 'vite';
+import {projectRoot,writeGameSource} from './tools/compile-runtime.mjs';
 
-// The game ships as pre-built, content-hashed chunks under public/assets
-// (mirrored from the latest live build). Vite serves them as-is in dev and
-// copies public/ verbatim into dist/ on build — the chunk filenames must not
-// be rewritten because lazy imports and __vite__mapDeps depend on them.
+function rebuildEditableEngine(){
+  const source=path.resolve(projectRoot,'src/engine')+path.sep;
+  const watch=(server)=>{
+    let timer;
+    const rebuild=(file)=>{
+      if(!path.resolve(file).startsWith(source))return;
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        try{
+          const next=writeGameSource();
+          server.config.logger.info('Rebuilt game source '+next.version);
+          server.ws.send({type:'full-reload',path:'/'});
+        }catch(error){
+          server.config.logger.error(String(error));
+          server.ws.send({type:'error',err:{message:String(error),stack:error.stack||''}});
+        }
+      },100);
+    };
+    server.watcher.on('add',rebuild).on('change',rebuild).on('unlink',rebuild);
+  };
+  return {name:'editable-browser-engine',configureServer:watch};
+}
+
 export default defineConfig({
-  base: '/',
-  build: {
-    // Pre-built chunks — no modulepreload polyfill needed.
-    modulePreload: { polyfill: false },
-    // Don't warn about the large vendored chunks — they are intentional.
-    chunkSizeWarningLimit: 2000,
+  base:'/',
+  plugins:[rebuildEditableEngine()],
+  build:{
+    modulePreload:{polyfill:false},
+    // Three.js and the decoder stay independently versioned.
+    chunkSizeWarningLimit:2000,
   },
 });
