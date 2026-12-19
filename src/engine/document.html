@@ -56,10 +56,9 @@
       html.dev-stages #select .cs-panel .options .stage-pick button { white-space:nowrap; padding-inline:6px; letter-spacing:1px }
       /* Production roster shows only custom fighters (Deepam..Dhruv and later additions). */
       html:not(.dev-roster) #cs-roster .cs-later { display:none }
-      /* Production hides dev-only UI controls: help, daily, install, styles, sign-in and the new-look chip. */
-      html:not(.dev-roster) #cs-help-btn,
-      html:not(.dev-roster) #daily-btn,
-      html:not(.dev-roster) #select-install,
+      /* The campus picker has no help, daily challenge, or install shortcuts. */
+      #select :is(#cs-help-btn, #daily-btn, #select-install) { display:none !important }
+      /* Keep the remaining development controls off non-local hosts. */
       html:not(.dev-roster) #coin-btn,
       html:not(.dev-roster) #account-btn,
       html:not(.dev-roster) #title-signin,
