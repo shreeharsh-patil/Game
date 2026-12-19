@@ -62,8 +62,6 @@ export function CharacterSelect() {
             </div>
           </div>
           <div className="sel-actions">
-            <button id="ranked-btn" className="online-btn ranked-btn" type="button" hidden>⚔️ FIND MATCH</button>
-            <button id="online-btn" className="online-btn" type="button">🌐 PLAY WITH A FRIEND</button>
             <button id="fight-btn" className="big">FIGHT!</button>
           </div>
           <div id="online-bar" className="online-bar">

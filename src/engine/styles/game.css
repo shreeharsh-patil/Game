@@ -5370,7 +5370,8 @@ html.touch #touch .actions button.super2.active {
   font-size: 15px;
 }
 #select .cs-panel .sel-actions {
-  gap: 10px;
+  justify-content: center;
+  width: 100%;
 }
 #select .cs-panel .sel-actions .online-btn,
 #select .cs-panel .sel-actions button.big {
@@ -10302,32 +10303,6 @@ html.touch .screen button#rematch-ranked[data-state="ended"] .rk-rm-label {
 }
 html.touch .rk-rm-note {
   font-size: 9px;
-}
-#select .cs-panel .sel-actions:has(#ranked-btn:not([hidden])) {
-  flex-wrap: nowrap;
-  justify-content: center;
-  width: 100%;
-}
-#select .cs-panel .sel-actions:has(#ranked-btn:not([hidden])) > button {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  flex: 1 1 0;
-  width: auto;
-  min-width: 0;
-  max-width: 230px;
-  overflow: hidden;
-}
-html.touch #select .cs-panel .sel-actions:has(#ranked-btn:not([hidden])) {
-  gap: 6px;
-}
-html.touch
-  #select
-  .cs-panel
-  .sel-actions:has(#ranked-btn:not([hidden]))
-  > .online-btn {
-  letter-spacing: 0.5px;
-  padding: 0 6px;
-  font-size: 12px;
 }
 .screen button.online-btn.ranked-btn,
 html.touch .screen button.online-btn {
