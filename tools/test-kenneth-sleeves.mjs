@@ -45,7 +45,7 @@ function probe(file){
   distortion.sort((a,b)=>a-b);
   return {vertices:pos.length,clips:g.animations.length,checked,spill,maxSpill,p99:distortion[Math.floor(distortion.length*.99)]};
 }
-const prior=probe('../characters/kenneth/kenneth.glb'), latest=probe('../dist/models/kenneth.glb');
+const prior=probe('../characters/kenneth/kenneth.glb'), latest=probe('../public/models/kenneth.glb');
 assert.equal(latest.vertices,prior.vertices);
 assert.equal(latest.clips,26);
 assert(prior.spill>100 && latest.checked>1000);
@@ -54,7 +54,7 @@ assert(latest.maxSpill<1e-6&&latest.p99<prior.p99*.9);
 console.log(JSON.stringify({character:'Kenneth',prior,latest}));
 
 {
-const prior=probe('../characters/abhishek/abhishek.glb'), latest=probe('../dist/models/abhishek.glb');
+const prior=probe('../characters/abhishek/abhishek.glb'), latest=probe('../public/models/abhishek.glb');
 assert.equal(latest.vertices,prior.vertices);
 assert.equal(latest.clips,26);
 assert(prior.spill>100 && latest.checked>1000);

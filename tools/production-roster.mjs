@@ -19,6 +19,14 @@ export function addProductionRoster(main,html,one){
     '      body.online [data-stage="pcce"] { display:none }',
     '      /* Production roster shows only custom fighters (Deepam..Dhruv and later additions). */\n'+
     '      html:not(.dev-roster) #cs-roster .cs-later { display:none }\n'+
+    '      /* Production hides dev-only UI controls: help, daily, install, styles, sign-in and the new-look chip. */\n'+
+    '      html:not(.dev-roster) #cs-help-btn,\n'+
+    '      html:not(.dev-roster) #daily-btn,\n'+
+    '      html:not(.dev-roster) #select-install,\n'+
+    '      html:not(.dev-roster) #coin-btn,\n'+
+    '      html:not(.dev-roster) #account-btn,\n'+
+    '      html:not(.dev-roster) #title-signin,\n'+
+    '      html:not(.dev-roster) .style-chip { display:none !important }\n'+
     '      body.online [data-stage="pcce"] { display:none }'
   );
 

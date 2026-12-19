@@ -64,8 +64,8 @@
     </script>
     <link rel="preload" href="/fonts/bebas-neue-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/teko-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
-    <script type="importmap">{"imports":{"/assets/main-_enmwo5C.js?v=2":"/assets/main-_enmwo5C.js?v=hetav-v1413-eclipse2-hair1-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fd96bf6e6e-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2"}}</script>
-    <script type="module" crossorigin src="/assets/main-_enmwo5C.js?v=hetav-v1413-eclipse2-hair1-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fd96bf6e6e-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2"></script>
+    <script type="importmap">{"imports":{"/assets/main-_enmwo5C.js?v=2":"/assets/main-_enmwo5C.js?v=hetav-v1413-eclipse2-hair1-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fefe174528-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2-build-3eaf9056c847"}}</script>
+    <script type="module" crossorigin src="/assets/main-_enmwo5C.js?v=hetav-v1413-eclipse2-hair1-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fefe174528-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2-build-3eaf9056c847"></script>
     <link rel="modulepreload" crossorigin href="/assets/types-BcWGTVRW.js">
     <link rel="modulepreload" crossorigin href="/assets/rooms-gTsKdpkn.js">
     <link rel="modulepreload" crossorigin href="/assets/three-JO4bes34.js">
@@ -81,6 +81,14 @@
       html.dev-stages #select .cs-panel .options .stage-pick button { white-space:nowrap; padding-inline:6px; letter-spacing:1px }
       /* Production roster shows only custom fighters (Deepam..Dhruv and later additions). */
       html:not(.dev-roster) #cs-roster .cs-later { display:none }
+      /* Production hides dev-only UI controls: help, daily, install, styles, sign-in and the new-look chip. */
+      html:not(.dev-roster) #cs-help-btn,
+      html:not(.dev-roster) #daily-btn,
+      html:not(.dev-roster) #select-install,
+      html:not(.dev-roster) #coin-btn,
+      html:not(.dev-roster) #account-btn,
+      html:not(.dev-roster) #title-signin,
+      html:not(.dev-roster) .style-chip { display:none !important }
       body.online [data-stage="pcce"] { display:none }
       @media (max-width: 780px), (max-height:520px) {
         #select .cs-panel .options .stage-pick { gap:3px }
