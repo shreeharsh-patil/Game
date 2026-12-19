@@ -5,7 +5,7 @@ export function PauseAndResults() {
     <>
       <div id="pause" className="screen hidden">
         <h1>CHAI BREAK ☕</h1>
-        <p className="pause-sub">Sansad adjourned till further notice.</p>
+        <p className="pause-sub">The campus clash is on a break.</p>
         <button id="resume-btn" className="big">RESUME</button>
         <button id="pause-sound-btn">SOUND: ON</button>
         <button id="pause-music-btn" type="button">MUSIC: ON</button>

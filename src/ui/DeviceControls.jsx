@@ -26,7 +26,7 @@ export function DeviceControls() {
       <div id="rotate" aria-live="polite">
         <div className="phone-icon" />
         <h2>ROTATE YOUR PHONE</h2>
-        <p>Sansad Showdown is played in landscape.</p>
+        <p>PCCE Showdown is played in landscape.</p>
       </div>
       <div id="ios-swipe" className="hidden" aria-live="polite">
         <div className="swipe-hand" />

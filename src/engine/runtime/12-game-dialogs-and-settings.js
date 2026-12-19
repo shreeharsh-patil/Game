@@ -1602,7 +1602,7 @@ function CT(e) {
             i = P(`a`, ``, r);
           i.href = e, t.append(i), n.append(t);
         }
-        e.append(n, P(`p`, `st-note`, `Sansad Showdown · political satire and parody. Not connected to or endorsed by any person or party.`));
+        e.append(n, P(`p`, `st-note`, `PCCE Showdown · political satire and parody. Not connected to or endorsed by any person or party.`));
       }
     },
     a = Js({
@@ -2061,10 +2061,10 @@ function uE(e, t = navigator) {
             t.append(P(`p`, `in-warn`, `This app's built-in browser can't install games. Open the page in ${e ? `Safari` : `Chrome`} first:`)), cE(t, [[document.createTextNode(`Tap `), lE(`⋯`), document.createTextNode(` or `), lE(`⋮`), document.createTextNode(` in the corner.`)], [document.createTextNode(`Choose `), lE(e ? `Open in Safari` : `Open in Chrome`), document.createTextNode(` (or "Open in browser").`)], `Then tap 📲 INSTALL APP again.`]);
           } else if (i === `ios-guide`) {
             let n = P(`span`, `in-icon`);
-            n.innerHTML = sE, cE(t, [[document.createTextNode(`Tap the `), lE(`Share`), document.createTextNode(` button `), n, document.createTextNode(` (at the bottom in Safari, next to the address bar in Chrome).`)], [document.createTextNode(`Scroll down and tap `), lE(`Add to Home Screen`), document.createTextNode(`.`)], [document.createTextNode(`Tap `), lE(`Add`), document.createTextNode(`. Sansad Showdown is now on your home screen.`)]]);
+            n.innerHTML = sE, cE(t, [[document.createTextNode(`Tap the `), lE(`Share`), document.createTextNode(` button `), n, document.createTextNode(` (at the bottom in Safari, next to the address bar in Chrome).`)], [document.createTextNode(`Scroll down and tap `), lE(`Add to Home Screen`), document.createTextNode(`.`)], [document.createTextNode(`Tap `), lE(`Add`), document.createTextNode(`. PCCE Showdown is now on your home screen.`)]]);
             let r = P(`p`, `in-note`);
             r.textContent = e.canSignIn ? `On iPhone the app starts with its own fresh save. Sign in with Google inside the app to get back the progress saved to your account. Your Aaj ka Mudda streak starts fresh there.` : `On iPhone the app starts with its own fresh save.`, t.append(r);
-          } else if (i === `android-guide`) cE(t, [[document.createTextNode(`Open the browser menu: `), lE(`⋮`), document.createTextNode(` at the top right (or `), lE(`≡`), document.createTextNode(` at the bottom).`)], [document.createTextNode(`Tap `), lE(`Install app`), document.createTextNode(` or `), lE(`Add to Home screen`), document.createTextNode(`.`)], [document.createTextNode(`Tap `), lE(`Install`), document.createTextNode(`.`)]]), t.append(P(`p`, `in-note`, `Already installed? Open Sansad Showdown from your home screen.`));else if (i === `prompt`) {
+          } else if (i === `android-guide`) cE(t, [[document.createTextNode(`Open the browser menu: `), lE(`⋮`), document.createTextNode(` at the top right (or `), lE(`≡`), document.createTextNode(` at the bottom).`)], [document.createTextNode(`Tap `), lE(`Install app`), document.createTextNode(` or `), lE(`Add to Home screen`), document.createTextNode(`.`)], [document.createTextNode(`Tap `), lE(`Install`), document.createTextNode(`.`)]]), t.append(P(`p`, `in-note`, `Already installed? Open PCCE Showdown from your home screen.`));else if (i === `prompt`) {
             let e = P(`button`, `in-go`, `📲 INSTALL NOW`);
             e.type = `button`, e.addEventListener(`click`, () => void s()), t.append(e);
           } else t.append(P(`p`, `in-note`, `The game is already installed. Open it from your home screen.`));
@@ -2108,7 +2108,7 @@ function uE(e, t = navigator) {
   return aE.add(() => {
     c(), iE && !l && (l = !0, e.track(`app_installed`, {
       platform: n
-    }), e.toast(`Installed! Open Sansad Showdown from your home screen.`));
+    }), e.toast(`Installed! Open PCCE Showdown from your home screen.`));
   }), nE() && e.track(`app_launch`, {
     mode: `installed`,
     platform: n

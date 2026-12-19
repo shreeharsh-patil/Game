@@ -5,20 +5,20 @@ export function OpeningScreens() {
     <>
       <div id="loading" className="screen">
         <div className="logo">
-          {"SANSAD "}
+          {"PCCE "}
           <span>SHOWDOWN</span>
         </div>
-        <p>Loading neta assets…</p>
+        <p>Loading fighters and arena…</p>
         <div className="load-bar">
           <i id="load-fill" />
         </div>
       </div>
       <div id="title" className="screen hidden">
         <h1 className="logo">
-          {"SANSAD "}
+          {"PCCE "}
           <span>SHOWDOWN</span>
         </h1>
-        <div className="tag">THE GREAT KURSI FIGHT</div>
+        <div className="tag">THE CAMPUS CLASH</div>
         <button id="title-signin" type="button" hidden data-out="Sign in with Google" data-in={" · progress saved ✓"} aria-label="Sign in to save your progress">
           <svg viewBox="0 0 48 48" aria-hidden="true">
             <path fill={"#EA4335"} d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
@@ -32,9 +32,9 @@ export function OpeningScreens() {
         <div className="press-touch">TAP TO START</div>
         <div className="disclaimer">
           <p className="about-game">
-            {"A free 3D fighting game in your browser: pick a parody neta, beat the computer, a friend online or ranked players, and bring the Kohinoor home."}
+            {"Pick your fighter and take on the CPU at PCCE Goa."}
           </p>
-          <span className="note-line">Political satire and parody. Not connected to or endorsed by any person or party.</span>
+          <span className="note-line">An unofficial campus fighting game. Not affiliated with or endorsed by PCCE.</span>
           <nav className="site-links" aria-label="About the game">
             <a href="/about.html">About</a>
             {" · "}

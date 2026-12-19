@@ -32,7 +32,7 @@ var eO = class {
     reset() {
       this.queue.length = 0, this.tickerTrack.innerHTML = ``, this.tickerX = window.innerWidth, this.fillerIdx = Math.floor(this.rng() * Lh.length);
       for (let e of [`godi`, `troll`]) this.anchors[e].text.textContent = e === `godi` ? `Desh jaanna chahta hai!` : `Chat, are we live??`, this.anchors[e].root.classList.remove(`talking`);
-      this.pushTicker(`SATIRE LIVE: Sansad Showdown — the fight nobody demanded`);
+      this.pushTicker(`SATIRE LIVE: PCCE Showdown — the fight nobody demanded`);
     }
     event(e) {
       let t = zh(e, this.rng);

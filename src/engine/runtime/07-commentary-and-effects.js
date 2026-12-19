@@ -517,7 +517,7 @@ function zh(e, t = Math.random) {
       return {
         godi: `Cow on stage! Fight paused for safety!`,
         troll: `Bro the cow has better timing than both of them`,
-        ticker: `BREAKING: Stray cow halts Sansad Showdown. Traffic police confused.`,
+        ticker: `BREAKING: Stray cow halts PCCE Showdown. Traffic police confused.`,
         priority: !0
       };
     case `cowGone`:

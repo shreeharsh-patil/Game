@@ -1,4 +1,4 @@
-# Sansad Showdown: editable local game project
+# PCCE Showdown: editable local game project
 
 This project rebuilds the playable local game from recovered JavaScript and a
 React interface. The former browser bundle was the recovery input, not a build

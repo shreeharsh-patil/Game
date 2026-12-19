@@ -1,7 +1,7 @@
 {
-  "name": "Sansad Showdown",
-  "short_name": "Sansad Showdown",
-  "description": "A 3D political satire fighting game. All characters are caricatures.",
+  "name": "PCCE Showdown",
+  "short_name": "PCCE Showdown",
+  "description": "An unofficial 3D campus fighting game set at PCCE Goa.",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",

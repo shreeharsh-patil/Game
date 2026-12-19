@@ -11,7 +11,7 @@ export function LegalNotice() {
               {"यह एक व्यंग्यात्मक खेल है। इसमें दिखाए गए पात्र, संवाद और घटनाएं मनोरंजन, हास्य और सामाजिक टिप्पणी के उद्देश्य से काल्पनिक एवं अतिरंजित रूप में प्रस्तुत किए गए हैं। इन्हें वास्तविक घटनाओं या तथ्यों के रूप में न लें।"}
             </p>
             <p>
-              {"SANSAD SHOWDOWN / FIGHTKARO is a political satire and parody game created for entertainment, humour and social commentary. It is intended as an expression of creative freedom under Article 19(1)(a) of the Constitution of India, subject to applicable laws."}
+              {"PCCE SHOWDOWN is an unofficial campus edition of SANSAD SHOWDOWN / FIGHTKARO, a political satire and parody game created for entertainment, humour and social commentary. It is intended as an expression of creative freedom under Article 19(1)(a) of the Constitution of India, subject to applicable laws."}
             </p>
             <ul>
               <li>
