@@ -1500,7 +1500,7 @@ function hl(e) {
         return t;
       },
       l = pl(`b`, ``, e.style),
-      u = e.touch ? [o(s(`SUPER 2`, `two`, e.style), [`When SHAKTI is full, press `, pl(`b`, ``, `SUPER 2`), ` for `, l, `.`]), o(s(`SUPER`, `one`), [pl(`b`, ``, `SUPER`), ` still does the usual super. Both use the same SHAKTI meter.`])] : [o(c([`O`, `F`]), [`When SHAKTI is full, press `, pl(`b`, ``, `O`), ` (or `, pl(`b`, ``, `F`), `) for `, l, `.`]), o(c([`L`, `C`]), [pl(`b`, ``, `L`), `, `, pl(`b`, ``, `Space`), ` or `, pl(`b`, ``, `C`), ` still does the usual super. Both use the same SHAKTI meter.`])],
+      u = e.touch ? [o(s(`SUPER 2`, `two`, e.style), [`When SUPER CHARGE is full, press `, pl(`b`, ``, `SUPER 2`), ` for `, l, `.`]), o(s(`SUPER`, `one`), [pl(`b`, ``, `SUPER`), ` still does the usual super. Both use the same SUPER CHARGE meter.`])] : [o(c([`O`, `F`]), [`When SUPER CHARGE is full, press `, pl(`b`, ``, `O`), ` (or `, pl(`b`, ``, `F`), `) for `, l, `.`]), o(c([`L`, `C`]), [pl(`b`, ``, `L`), `, `, pl(`b`, ``, `Space`), ` or `, pl(`b`, ``, `C`), ` still does the usual super. Both use the same SUPER CHARGE meter.`])],
       d = pl(`p`, `sh-tip`, e.touch ? `SUPER 2 sits above SUPER on the right. Move or resize it in ⚙️ Settings → Controls.` : `Switch your style on or off any time in the 🪙 shop.`),
       f = pl(`button`, `sh-go`, `GOT IT, LET'S FIGHT`);
     f.type = `button`, r.append(i, a, ...u, d, f), n.append(r);

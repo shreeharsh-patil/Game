@@ -1348,7 +1348,7 @@ var VD = [`easy`, `normal`, `hard`],
           u = l && r[t];
         a.meter.parentElement.classList.toggle(`ready`, l);
         let d = u && t === this.youSide && this.styleName && !document.documentElement.classList.contains(`touch`);
-        setHudText(a.meterLabel, d ? `READY! L super · O ✨ style` : u ? `SHAKTI READY!` : l ? `SHAKTI FULL · WAIT` : `SHAKTI`), t === this.youSide && (this.styleName && (!this.stylePlaced || ++this.placeTick % 30 == 0) && this.placeStyleButton(), this.touchSuper?.classList.toggle(`ready`, u), this.touchStyle?.classList.toggle(`ready`, u && !!this.styleName), setHudAttribute(this.touchSuper,`aria-disabled`,String(!u)), setHudAttribute(this.touchStyle,`aria-disabled`,String(!(u && this.styleName))));
+        setHudText(a.meterLabel, d ? `READY! L super · O ✨ style` : u ? `SUPER CHARGE READY!` : l ? `SUPER CHARGE FULL · WAIT` : `SUPER CHARGE`), t === this.youSide && (this.styleName && (!this.stylePlaced || ++this.placeTick % 30 == 0) && this.placeStyleButton(), this.touchSuper?.classList.toggle(`ready`, u), this.touchStyle?.classList.toggle(`ready`, u && !!this.styleName), setHudAttribute(this.touchSuper,`aria-disabled`,String(!u)), setHudAttribute(this.touchStyle,`aria-disabled`,String(!(u && this.styleName))));
         let f = this.panel(t);
         this.comboTimers[f] -= n, this.comboTimers[f] <= 0 && a.combo.classList.remove(`show`);
       }

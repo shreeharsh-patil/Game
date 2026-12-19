@@ -121,7 +121,7 @@ export function CharacterSelect() {
               <b>Stick</b>
               {" move · ↑ jump · ↓ crouch · hold back to block  |  "}
               <b>PUNCH · KICK · GRAB · SUPER</b>
-              {" (when SHAKTI is full) · "}
+              {" (when SUPER CHARGE is full) · "}
               <b>✨</b>
               {" your Super Style, if you own one"}
               <br />

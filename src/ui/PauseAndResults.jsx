@@ -16,7 +16,7 @@ export function PauseAndResults() {
       </div>
       <div id="result" className="screen hidden">
         <div className="paper">
-          <div id="paper-masthead" className="masthead">THE DAILY JUMLA</div>
+          <div id="paper-masthead" className="masthead">THE CAMPUS CHRONICLE</div>
           <div id="paper-date" className="dateline" />
           <div id="paper-byline" className="byline hidden">
             <img alt="" />

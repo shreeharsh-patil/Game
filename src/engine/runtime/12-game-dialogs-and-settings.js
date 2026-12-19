@@ -1665,7 +1665,7 @@ var wT = 864e5,
   }, {
     id: `super_rush`,
     title: `Shakti Overload`,
-    rule: `SHAKTI fills three times as fast. Supers everywhere.`,
+    rule: `SUPER CHARGE fills three times as fast. Supers everywhere.`,
     difficulty: `normal`,
     fight: {
       meterRate: 3
@@ -1673,7 +1673,7 @@ var wT = 864e5,
   }, {
     id: `no_super`,
     title: `Super Ban`,
-    rule: `No supers today. SHAKTI never fills, for anyone.`,
+    rule: `No supers today. SUPER CHARGE never fills, for anyone.`,
     difficulty: `normal`,
     fight: {
       meterRate: 0

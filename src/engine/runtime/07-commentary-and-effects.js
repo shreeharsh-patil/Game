@@ -350,12 +350,12 @@ var gh = 45,
   },
   Sh = {
     godi: {
-      name: `SHOR SHARMA`,
-      channel: `BREAKING BAKWAS`
+      name: `COURTSIDE CREW`,
+      channel: `PCCE RADIO`
     },
     troll: {
-      name: `TWEETY TROLLWALA`,
-      channel: `TROLL ARMY`
+      name: `STUDENT DESK`,
+      channel: `CAMPUS PRESS`
     }
   };
 function Ch(e, t) {
@@ -444,28 +444,22 @@ function Nh(e, t, n, r, i) {
   return a[e] = t, a[jh(e)] = n, a;
 }
 var Ph = {
-    godi: [`MASTERSTROKE! {M} — nation is proud!`, `Historic! Unprecedented! {AN} ka {M}!`, `Experts say: best {M} of the century!`, `Opposition is SPEECHLESS!`, `Doston, josh is HIGH!`, `Full power! {D} cannot handle it!`],
-    troll: [`#{M} trending No. 1 worldwide!`, `Yatra route se direct delivery!`, `{AN} ne fatafat maar diya!`, `Screenshot le lo, history ban rahi hai!`, `{D} got ratio'd in real life!`, `Bro just dropped a viral {M} fr fr!`]
+    godi: [`{AN} lands {M}!`, `That one woke up the whole courtyard!`, `Straight out of the sports-day highlight reel.`],
+    troll: [`{AN} put {M} on the syllabus!`, `Camera club, tell me you got that!`, `That replay is going in the fest reel.`]
   },
   Fh = {
-    godi: [`International conspiracy! Foreign hand!`, `{DN} is only TESTING the opposition!`, `Deepfake! That hit never happened!`, `Nation wants to know — who funded this {M}?!`, `Strategic retreat. 4D chess hai!`, `Poori timeline samajhiye... this was planned!`],
-    troll: [`Paid PR stunt! {DN} ALLOWED that.`, `That was a JUMLA punch, didn't even hurt!`, `Bot accounts are boosting that hit!`, `{DN} is just doing rally-style stretching!`, `Fake news! Fact-check pending!`, `Bro hit him with a WhatsApp forward 💀`]
+    godi: [`{DN} is still on their feet!`, `Plenty of time left on the board.`, `The front row felt that one.`],
+    troll: [`{DN} did not revise for that!`, `No extra time on this practical.`, `Save that replay for the group chat.`]
   },
-  Ih = [`BREAKING: {A}'s {M} lands. Experts call it a masterstroke!`, `KURSI INDEX {DIR} {N} points after {A}'s {M}`, `{D} demands JPC probe into {M}`, `Opposition stages walkout after {M}`, `Twitter splits into two after {A}'s {M}`, `Panel of 14 experts shouting simultaneously over {M}`, `Fact-checkers still verifying {M}. Results by 2029.`],
-  Lh = [`Weather: 100% chance of jumlas over Delhi`, `Petrol prices rise during commercial break`, `Cricket: India wins toss, chooses to watch the fight`, `Traffic jam at Raisina Hill as fans gather`, `Samosa prices at Sansad canteen remain subsidised`, `Exit polls predict both sides will claim victory`, `Stray cow spotted near Vijay Chowk. Fighters alerted.`, `Chai stall reports record sales in the stands`, `Breaking: Nothing happened. More details at 9 PM.`, `WhatsApp University announces new degree in fight analysis`, `Reminder: this is a satire game. None of this is real news.`];
-function Rh(e) {
-  let t = 35 + Math.floor(e() * 40),
-    n = 35 + Math.floor(e() * 40),
-    r = Math.floor(e() * 30);
-  return `FAKE POLL: ${fighterDisplayNames[wh.godi]} ${t}% · ${fighterDisplayNames[wh.troll]} ${n}% · OTHERS ${r}% · TOTAL ${t + n + r}% · Margin of error: ±100%`;
-}
+  Ih = [`MATCH UPDATE: {A} lands {M}.`, `HIGHLIGHT REEL: {M} by {A}.`, `The courtyard erupts after {A}'s {M}.`],
+  Lh = [`CANTEEN WATCH: Last batch of samosas just dropped.`, `LAB UPDATE: Group project due at midnight. Yes, tonight.`, `CAMPUS FEST: Sound check by the courtyard.`, `LIBRARY DESK: Quiet zone starts indoors, thankfully.`, `SPORTS CLUB: Replay booth open after the match.`, `ATTENDANCE: The front row is present and very loud.`, `CAMPUS RADIO: Taking song requests between rounds.`];
 function zh(e, t = Math.random) {
   switch (e.kind) {
     case `roundStart`:
       return {
-        godi: e.final ? `FINAL ROUND! Desh dekh raha hai!` : `Round ${e.round}! ${fighterShortNames[wh.godi]} is READY!`,
-        troll: e.final ? `Final round, bhai. Popcorn ready!` : `Round ${e.round}! ${fighterShortNames[wh.troll]} warming up!`,
-        ticker: Rh(t),
+        godi: e.final ? `FINAL ROUND! The courtyard is on its feet!` : `Round ${e.round}! ${fighterShortNames[wh.godi]} is READY!`,
+        troll: e.final ? `Final round. Save me a canteen seat!` : `Round ${e.round}! ${fighterShortNames[wh.troll]} warming up!`,
+        ticker: e.final ? `COURTYARD COURT: The deciding round is underway.` : `COURTYARD COURT: Round ${e.round} is underway.`,
         priority: !0
       };
     case `hit`:
@@ -484,40 +478,40 @@ function zh(e, t = Math.random) {
         return Nh(r, kh(Oh(Ph[r], t), n), kh(Oh(Fh[jh(r)], t), n), i, e.knockdown);
       }
     case `block`:
-      return Nh(Ah(Mh(e.attacker)), Oh([`BLOCKED! Iron wall defence!`, `Defence ministry approved block!`, `Not today, bro. BLOCKED.`], t), void 0, void 0, !1);
+      return Nh(Ah(Mh(e.attacker)), Oh([`BLOCKED! Textbook defence!`, `Straight out of the sports club playbook!`, `Not today, bro. BLOCKED.`], t), void 0, void 0, !1);
     case `super`:
       {
         let t = Ah(e.caster),
-          n = superCommentary[e.caster];
-        return Nh(t, n.hype, n.spin, `BREAKING: ${e.superName} unleashed! ${n.ticker}`, !0);
+          n = superCommentary[e.caster] ?? {hype: e.superName, spin: `That lit up the courtyard!`, ticker: ``};
+        return Nh(t, n.hype, n.spin, `SUPER SPOTLIGHT: ${e.superName}! ${n.ticker}`, !0);
       }
     case `ko`:
       {
         if (e.timeUp || !e.winner) return {
-          godi: `Time up! ${fighterShortNames[wh.godi]} was just being merciful!`,
-          troll: `Time up! Moral victory for ${fighterShortNames[wh.troll]}!`,
-          ticker: `TIME UP: Both sides claim victory, celebrations planned`,
+          godi: `Time up! ${fighterShortNames[wh.godi]} made it to the final bell!`,
+          troll: `Final bell! Check the scoreboard.`,
+          ticker: `FINAL BELL: Time is up in the courtyard.`,
           priority: !0
         };
         let t = Ah(e.winner);
         return Nh(t, {
-          godi: `K.O.! Is baar, knockout paar!`,
-          troll: `K.O.! Pack it up, bots!`
+          godi: `K.O.! The courtyard goes wild!`,
+          troll: `K.O.! Get that in the fest reel!`
         }[t], {
-          godi: `Scoreboard malfunction! Recount demanded!`,
-          troll: `Rigged! We demand a re-match!`
-        }[jh(t)], `BREAKING: ${fighterDisplayNames[e.winner]} wins by K.O. Opposition calls emergency meeting`, !0);
+          godi: `That one goes on the highlight reel.`,
+          troll: `The back row is calling for a rematch!`
+        }[jh(t)], `SCOREBOARD: ${fighterDisplayNames[e.winner]} wins by K.O.`, !0);
       }
     case `roundWin`:
       return {
-        ticker: e.perfect ? `PERFECT ROUND for ${fighterDisplayNames[e.winner]}! Not a single scratch, say sources` : `${fighterDisplayNames[e.winner]} takes the round. Sweets distributed outside party office`,
+        ticker: e.perfect ? `PERFECT ROUND for ${fighterDisplayNames[e.winner]}! Not a single hit taken.` : `${fighterDisplayNames[e.winner]} takes the round. The sports club is keeping score.`,
         priority: !0
       };
     case `cow`:
       return {
         godi: `Cow on stage! Fight paused for safety!`,
         troll: `Bro the cow has better timing than both of them`,
-        ticker: `BREAKING: Stray cow halts PCCE Showdown. Traffic police confused.`,
+        ticker: `COURTYARD NOTICE: Surprise guest on the court.`,
         priority: !0
       };
     case `cowGone`:
@@ -527,12 +521,12 @@ function zh(e, t = Math.random) {
         priority: !0
       };
     case `chai`:
-      return Nh(Ah(e.kicker), `Collateral chai! Minor loss for the nation!`, `${fighterDisplayNames[e.kicker]} kicked the chai bhaiya's cup! Shame!`, `BREAKING: Chai cup lost in crossfire. ${fighterDisplayNames[e.kicker]} blamed.`, !0);
+      return Nh(Ah(e.kicker), `Canteen timeout! We lost a cup of chai.`, `${fighterDisplayNames[e.kicker]} kicked the chai bhaiya's cup! Shame!`, `CANTEEN WATCH: ${fighterDisplayNames[e.kicker]} owes the stall a chai.`, !0);
     case `bored`:
       return {
-        godi: `Kuch toh karo! Viewers are switching channels!`,
-        troll: `Chat is dead. Crowd is eating samosas now 💀`,
-        ticker: Oh([`BREAKING: Spectators open Instagram`, `Samosa sales spike as fight stalls`, `Crowd takes 300 selfies during lull`], t),
+        godi: `Even the lab demo had more action!`,
+        troll: `The front row has moved on to samosas 💀`,
+        ticker: Oh([`CAMPUS LIVE: The media club is between highlights`, `Samosa sales spike as fight stalls`, `Camera club opens the selfie booth`], t),
         priority: !0
       };
     case `comeback`:
@@ -754,9 +748,9 @@ function Hh(e, t, n, r = Math.random) {
       ...Da(e => e.headlines.close)
     };
   return {
-    masthead: Oh([`THE DAILY JUMLA`, `SANSAD TIMES`, `BREAKING BAKWAS`, `THE KURSI EXPRESS`], r),
+    masthead: `THE CAMPUS CHRONICLE`,
     headline: o ? s[e] : c[e],
-    sub: o ? `LANDSLIDE ${i}–${a} · Opposition in shock` : `NAIL-BITER ${i}–${a} · Recount demanded`,
+    sub: o ? `LANDSLIDE ${i}–${a} · Courtyard crowd on its feet` : `NAIL-BITER ${i}–${a} · Decided at the final bell`,
     excuse: Oh(Vh[t], r)
   };
 }

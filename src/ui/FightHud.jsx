@@ -40,13 +40,13 @@ export function FightHud() {
         <div className="combo right" />
         <div className="bottom">
           <div className="meter left">
-            <div className="meter-label">SHAKTI</div>
+            <div className="meter-label">SUPER CHARGE</div>
             <div className="meter-bar">
               <div className="meter-fill" />
             </div>
           </div>
           <div className="meter right">
-            <div className="meter-label">SHAKTI</div>
+            <div className="meter-label">SUPER CHARGE</div>
             <div className="meter-bar">
               <div className="meter-fill" />
             </div>
@@ -55,7 +55,7 @@ export function FightHud() {
         <button id="pause-btn" title={"Pause (Esc)"}>II</button>
         <div id="newsdesk">
           <div className="desk">
-            <div className="live">● LIVE</div>
+            <div className="live">● CAMPUS LIVE</div>
             <div className="anchor godi">
               <img alt="" />
               <div className="meta">
@@ -64,7 +64,7 @@ export function FightHud() {
                 <span className="line" />
               </div>
             </div>
-            <div className="vs-mini">VS</div>
+            <div className="vs-mini" aria-hidden="true">·</div>
             <div className="anchor troll">
               <img alt="" />
               <div className="meta">
@@ -75,7 +75,7 @@ export function FightHud() {
             </div>
           </div>
           <div className="ticker">
-            <span className="tag">BREAKING</span>
+            <span className="tag">CAMPUS WIRE</span>
             <div className="ticker-window">
               <div className="ticker-track" />
             </div>

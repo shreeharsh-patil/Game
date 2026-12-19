@@ -972,8 +972,8 @@ h1.logo {
   right: 0;
 }
 #newsdesk .desk {
-  background: linear-gradient(#140808d9, #050a19d9);
-  border: 2px solid #ffd000;
+  background: linear-gradient(#1a3550f2, #0c1b2cf5);
+  border: 2px solid #edca80;
   border-radius: 6px;
   align-items: stretch;
   gap: 4px;
@@ -989,17 +989,16 @@ h1.logo {
 #newsdesk .live {
   color: #fff;
   letter-spacing: 1px;
-  background: #e01b1b;
+  background: #245575;
   border-radius: 3px;
   padding: 0 6px;
   font-size: 14px;
-  animation: 0.8s infinite alternate pulse;
   position: absolute;
   top: -12px;
   left: 8px;
 }
 #newsdesk .vs-mini {
-  color: #ffd000;
+  color: #edca80;
   align-self: center;
   font-size: 16px;
 }
@@ -1028,11 +1027,11 @@ h1.logo {
 }
 #newsdesk .channel {
   letter-spacing: 1px;
-  color: #ff8a3a;
+  color: #f5cb7a;
   font-size: 13px;
 }
 #newsdesk .troll .channel {
-  color: #4fb3ff;
+  color: #83d9d2;
 }
 #newsdesk .who {
   opacity: 0.7;
@@ -1074,11 +1073,11 @@ h1.logo {
   animation: 0.18s infinite alternate shout;
 }
 #newsdesk .anchor.talking .line {
-  color: #fff35a;
+  color: #ffe4a7;
 }
 #newsdesk .ticker {
-  background: linear-gradient(#b00000, #7a0000);
-  border-top: 2px solid #ffd000;
+  background: linear-gradient(#203d58, #10243b);
+  border-top: 2px solid #edca80;
   align-items: center;
   height: 32px;
   display: flex;
@@ -1090,9 +1089,9 @@ h1.logo {
 }
 #newsdesk .tag {
   z-index: 1;
-  color: #7a0000;
+  color: #10243b;
   letter-spacing: 2px;
-  background: #ffd000;
+  background: #edca80;
   flex: none;
   align-items: center;
   height: 100%;
@@ -1124,11 +1123,11 @@ h1.logo {
 }
 #newsdesk .item:after {
   content: "◆";
-  color: #ffd000;
+  color: #edca80;
   margin-left: 48px;
 }
 #newsdesk .item.breaking {
-  color: #fff35a;
+  color: #ffe4a7;
 }
 @keyframes shout {
   0% {

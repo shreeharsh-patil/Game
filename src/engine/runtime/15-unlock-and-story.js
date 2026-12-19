@@ -1,15 +1,12 @@
 /* Recovered game source. Shared bindings follow files.json order. */
-function $D(e) {
-  let t = document.createElement(`canvas`);
-  t.width = t.height = 128;
-  let n = t.getContext(`2d`);
-  n.fillStyle = e === `godi` ? `#2a0f0f` : `#0d1b33`, n.fillRect(0, 0, 128, 128), n.fillStyle = e === `godi` ? `rgba(255,60,40,0.25)` : `rgba(60,160,255,0.25)`;
-  for (let e = 0; e < 6; e++) n.fillRect(0, e * 24, 128, 10);
-  e === `godi` ? (n.fillStyle = `#1d2333`, n.beginPath(), n.moveTo(14, 128), n.quadraticCurveTo(64, 78, 114, 128), n.fill(), n.fillStyle = `#ffffff`, n.beginPath(), n.moveTo(52, 98), n.lineTo(64, 128), n.lineTo(76, 98), n.fill(), n.fillStyle = `#d61f1f`, n.beginPath(), n.moveTo(60, 100), n.lineTo(68, 100), n.lineTo(70, 128), n.lineTo(58, 128), n.fill()) : (n.fillStyle = `#3b3f48`, n.beginPath(), n.moveTo(10, 128), n.quadraticCurveTo(64, 74, 118, 128), n.fill(), n.strokeStyle = `#ddd`, n.lineWidth = 2, n.beginPath(), n.moveTo(56, 98), n.lineTo(54, 118), n.moveTo(72, 98), n.lineTo(74, 118), n.stroke()), n.fillStyle = `#c98c5f`, n.fillRect(56, 80, 16, 18), n.beginPath(), n.ellipse(64, 58, 25, 30, 0, 0, Math.PI * 2), n.fill(), e === `godi` ? (n.fillStyle = `#1a1310`, n.beginPath(), n.ellipse(64, 36, 26, 14, 0, Math.PI, Math.PI * 2), n.fill(), n.beginPath(), n.ellipse(52, 34, 18, 8, -.3, 0, Math.PI * 2), n.fill()) : (n.fillStyle = `#1f6fe0`, n.beginPath(), n.ellipse(64, 36, 27, 15, 0, Math.PI, Math.PI * 2), n.fill(), n.fillRect(84, 30, 18, 6)), n.fillStyle = `#fff`;
-  for (let e of [54, 74]) n.beginPath(), n.ellipse(e, 54, 6, 7, 0, 0, Math.PI * 2), n.fill();
-  n.fillStyle = `#111`;
-  for (let e of [55, 75]) n.beginPath(), n.arc(e, 55, 3, 0, Math.PI * 2), n.fill();
-  return n.strokeStyle = `#1a1310`, n.lineWidth = 4, n.beginPath(), n.moveTo(46, 44), n.lineTo(60, 48), n.moveTo(82, 44), n.lineTo(68, 48), n.stroke(), n.fillStyle = `#5a1010`, n.beginPath(), n.ellipse(64, 74, 9, 7, 0, 0, Math.PI * 2), n.fill(), e === `godi` ? (n.fillStyle = `#222`, n.fillRect(92, 70, 8, 40), n.fillStyle = `#888`, n.beginPath(), n.arc(96, 68, 9, 0, Math.PI * 2), n.fill()) : (n.fillStyle = `#111`, n.fillRect(90, 74, 18, 30), n.fillStyle = `#4fc3ff`, n.fillRect(92, 77, 14, 23)), t.toDataURL();
+function $D(side) {
+  const radio = side === `godi`;
+  const accent = radio ? `#f5cb7a` : `#83d9d2`;
+  const icon = radio
+    ? `<rect x="25" y="13" width="14" height="25" rx="7" fill="currentColor"/><path d="M18 31a14 14 0 0 0 28 0M32 45v7m-8 0h16"/>`
+    : `<rect x="18" y="16" width="28" height="35" rx="4"/><path d="M26 16v-4h12v4M24 28h16m-16 8h16m-16 8h9"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" style="color:${accent}"><rect width="64" height="64" rx="8" fill="${radio ? "#213955" : "#183e47"}"/><path d="M7 8h50M7 56h50" stroke="${accent}" opacity=".24"/><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${icon}</g></svg>`;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
 }
 var eO = class {
     constructor(e, t = Math.random) {
@@ -31,8 +28,8 @@ var eO = class {
     }
     reset() {
       this.queue.length = 0, this.tickerTrack.innerHTML = ``, this.tickerX = window.innerWidth, this.fillerIdx = Math.floor(this.rng() * Lh.length);
-      for (let e of [`godi`, `troll`]) this.anchors[e].text.textContent = e === `godi` ? `Desh jaanna chahta hai!` : `Chat, are we live??`, this.anchors[e].root.classList.remove(`talking`);
-      this.pushTicker(`SATIRE LIVE: PCCE Showdown — the fight nobody demanded`);
+      for (let e of [`godi`, `troll`]) this.anchors[e].text.textContent = e === `godi` ? `Live from the PCCE courtyard!` : `Sports-day energy already.`, this.anchors[e].root.classList.remove(`talking`);
+      this.pushTicker(`PCCE GOA LIVE: PCCE Showdown — the Campus Clash is on`);
     }
     event(e) {
       let t = zh(e, this.rng);
