@@ -1,7 +1,7 @@
 # Sansad Showdown: customized browser game
 
 This repository contains a playable Vite project built around a pinned, compiled
-snapshot from [FightKaro](https://fightkaro.com/) and separately maintained custom
+snapshot from [FightKaro](https://fightkaro.com/) with a React UI and separately maintained custom
 fighters, moves, and local arena changes. It does **not** contain the original
 unminified engine source or the original backend.
 
@@ -27,13 +27,20 @@ sync are not provided by this repository.
 
 | Change | Edit |
 | --- | --- |
+| Menus, controls, and HUD | React components in `src/ui/`; engine startup in `src/main.jsx` |
+| About, help, FAQ, privacy, and other information pages | React components in `src/pages/`, pre-rendered to HTML |
 | Fighter name, stats, or roster integration | The fighter's `tools/*-roster.mjs`; Deepam is in `tools/game-build/deepam-roster.mjs` |
 | Super-move animation, timing, or effects | The fighter's move file in `tools/` (for example `dhruv-encore.js`) and the associated `tools/test-*.mjs` |
 | GLB, portrait, or sound mapping | `tools/game-build/fighter-assets.mjs` and the source assets in `characters/` |
 | Stage and lighting | `tools/pcce-stage.js`, `tools/install-campus.mjs`, and `tools/game-build/visual-effects.mjs` |
 | Order of bundle integration | `tools/game-build/assemble.mjs` |
 
-Do not hand-edit `index.html` or the two generated JS bundles under
+The React shell renders the screens once before the compiled engine starts.
+Combat, rendering, live HUD updates, and roster selection state still belong to
+the existing engine. Keep its IDs and data attributes stable when editing JSX.
+
+Do not hand-edit the generated information pages under `public/`,
+`index.html`, or the two generated JS bundles under
 `public/assets/`. Make the change in an editable module, then regenerate:
 
 ```sh

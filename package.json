@@ -6,13 +6,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node tools/build-game.mjs --check && node tools/check-mirror.mjs && vite build",
+    "build": "node tools/build-game.mjs --check && node tools/check-mirror.mjs && tsx tools/build-info-pages.jsx --check && vite build",
     "preview": "vite preview",
-    "check": "node tools/build-game.mjs --check && node tools/check-mirror.mjs",
-    "game:sync": "node tools/build-game.mjs --write",
+    "check": "node tools/build-game.mjs --check && node tools/check-mirror.mjs && tsx tools/build-info-pages.jsx --check",
+    "game:sync": "node tools/build-game.mjs --write && tsx tools/build-info-pages.jsx --write",
     "test": "node --test \"tools/test-*.mjs\""
   },
   "devDependencies": {
+    "tsx": "^4.23.16",
     "vite": "^8.3.5"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }

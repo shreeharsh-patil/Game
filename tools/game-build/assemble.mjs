@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { addDeepam } from './deepam-roster.mjs';
 import { one, objectAt } from './patch-utils.mjs';
+import { useReactShell } from './react-shell.mjs';
 import { collectAssets } from './fighter-assets.mjs';
 import { addWarmKo, addSoftGlow } from './visual-effects.mjs';
 import { addShade } from '../shade-roster.mjs';
@@ -76,6 +77,6 @@ export function assembleGame(root, { cacheBusting = true } = {}) {
 
   outputs.set('public/' + entry, Buffer.from(main));
   outputs.set('public/' + types, Buffer.from(roster));
-  outputs.set('index.html', Buffer.from(html));
+  outputs.set('index.html', Buffer.from(useReactShell(html)));
   return outputs;
 }
