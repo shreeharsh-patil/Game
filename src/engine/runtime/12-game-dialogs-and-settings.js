@@ -1591,24 +1591,10 @@ function CT(e) {
       showSettings: () => a.open(`controls`),
       redraw: () => a.redraw(`controls`)
     }),
-    i = {
-      id: `about`,
-      label: `ABOUT`,
-      render(e) {
-        let t = [[`/how-to-play.html`, `How to play`], [`/about.html`, `About the game`], [`/fighters.html`, `The fighters`], [`/faq.html`, `Questions & answers`], [`/privacy.html`, `Privacy`], [`/contact.html`, `Contact`]],
-          n = P(`ul`, `st-links`);
-        for (let [e, r] of t) {
-          let t = P(`li`),
-            i = P(`a`, ``, r);
-          i.href = e, t.append(i), n.append(t);
-        }
-        e.append(n, P(`p`, `st-note`, `PCCE Showdown · political satire and parody. Not connected to or endorsed by any person or party.`));
-      }
-    },
     a = Js({
       id: `settings`,
       title: `Settings`,
-      tabs: () => [n, r, i],
+      tabs: () => [n, r],
       tap: e.tap,
       track: (t, n) => e.track(t, n),
       opener: t,
