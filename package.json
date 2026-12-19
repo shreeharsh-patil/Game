@@ -1,0 +1,17 @@
+{
+  "name": "sansad-showdown",
+  "private": true,
+  "version": "1.1.0",
+  "description": "Sansad Showdown — a 3D political satire fighting game. Latest live mirror (December 2026 build).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node tools/check-mirror.mjs && vite build",
+    "preview": "vite preview",
+    "check": "node tools/check-mirror.mjs",
+    "add-character": "node tools/add-character.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5"
+  }
+}
