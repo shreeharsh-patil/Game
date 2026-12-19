@@ -476,6 +476,9 @@ button {
   background: #0a0400c7;
 }
 .logo {
+  /* Keep italic ink overhang within the gradient paint area. */
+  --logo-bleed: 0.18em;
+  padding-inline: var(--logo-bleed);
   letter-spacing: 4px;
   background: linear-gradient(#fff 5%, #ffb84a 45%, #e05a00 60%, #ffe28a 95%);
   color: #0000;
@@ -495,6 +498,8 @@ h1.logo {
   font-weight: 400;
 }
 .logo span {
+  margin-inline: calc(-1 * var(--logo-bleed));
+  padding-inline: var(--logo-bleed);
   background: linear-gradient(#fff 5%, #7ec8ff 50%, #1a4fd6 95%);
   -webkit-background-clip: text;
   background-clip: text;
