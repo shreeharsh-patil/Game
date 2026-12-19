@@ -53,9 +53,6 @@ export function CharacterSelect() {
             <div className="difficulty stage-pick">
               <span>STAGE</span>
               <button data-stage="pcce">PCCE GOA</button>
-              <button data-stage="sansad">SANSAD</button>
-              <button data-stage="jantar">JANTAR MANTAR</button>
-              <button data-stage="road">DESI SADAK</button>
             </div>
             <div className="difficulty cpu-level">
               <span>CPU</span>
@@ -84,8 +81,7 @@ export function CharacterSelect() {
             <div className="controls">
               <b>Pick</b>
               {" PLAY AS / FIGHT AGAINST, then tap a face · ←/→ you · ↑/↓ CPU   "}
-              <b>Stage</b>
-              {" T   "}
+
               <b>CPU</b>
               {" 1/2/3   "}
               <b>Fight</b>

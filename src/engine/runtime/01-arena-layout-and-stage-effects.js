@@ -581,7 +581,8 @@ var pn = class {
     theme(e) {
       return Yt[e];
     }
-    setStage(e) {
+    setStage() {
+      const e = LOCAL_STAGE;
       this.reflectRT?.dispose(), this.reflectRT = null, this.stage = e, this.flowerTrim.visible = this.flagGroup.visible = e !== "pcce", N && this.renderer && (this.renderer.shadowMap.needsUpdate = !0);
       let t = this.theme(e);
       for (let t of Object.keys(this.themeGroups)) this.themeGroups[t].visible = t === e;

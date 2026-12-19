@@ -515,7 +515,7 @@ function Nf() {
 }
 function Pf(e) {
   qd = e, Yd = [...document.querySelectorAll(`#account-btn, #title-signin`)];
-  for (let e of Yd) e.hidden = !1, e.addEventListener(`click`, t => {
+  for (let e of Yd) e.hidden = !0, e.addEventListener(`click`, t => {
     t.stopPropagation(), e.id === `account-btn` && Jd && ef ? ef() : Mf(e.id === `title-signin` ? `title` : `button`);
   });
   df(Jd), window.addEventListener(`profile-change`, rf), window.addEventListener(`storage`, e => {

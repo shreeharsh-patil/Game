@@ -116,7 +116,7 @@ async function cN() {
     selfGone: !1,
     selfGoneAt: 0,
     selfBackAt: 0
-  }, q(`#rank-result`).classList.add(`hidden`), e.match.role === `host` && (Vk = Kk[Math.floor(Math.random() * Kk.length)], fk.setStage(Vk)), LM();
+  }, q(`#rank-result`).classList.add(`hidden`), e.match.role === `host` && fk.setStage(Vk), LM();
   let r = ow(n.earlier);
   Rm(`Rematch vs @${n.opp.name}${r ? ` (${r})` : ``}. Pick your neta!`, `info`, 3200, fighterPortraits[n.opp.avatar]);
 }
@@ -395,7 +395,7 @@ async function LN() {
     load_sec: Math.round(performance.now() / 100) / 10,
     device: N ? `mobile` : `desktop`
   });
-  n || (await IN, await Nf()), window.addEventListener(`profile-change`, () => {
+  n || (await IN), window.addEventListener(`profile-change`, () => {
     Z && jM(), Rk === `select` && WA(), AA(kA.get().kohinoor_claimed);
   }), zd(e => fighterPortraits[e] ?? ``, () => {
     let e = af();
@@ -593,7 +593,7 @@ requestAnimationFrame($N), [`localhost`, `127.0.0.1`].includes(location.hostname
     return Zp(e, ok);
   },
   start(e, t = `normal`, n = Vk, r) {
-    FA(e), r && r !== e && (zk = r), Bk = t, Vk = n, fk.setStage(Vk), ij();
+    FA(e), r && r !== e && (zk = r), Bk = t, fk.setStage(Vk), ij();
   }
 });
 var pP = null;
@@ -603,7 +603,7 @@ function mP(e = location.hostname) {
 var hP = e => new Promise(t => window.setTimeout(t, e));
 async function gP(e, t, n) {
   for (let e = 0; e < 300 && (mj || oA); e++) await hP(100);
-  rM.active && rM.quit(), eA.pause.classList.add(`hidden`), Y = e, zk = t, Vk = n, Bk = `easy`, fk.setStage(n), await Bj();
+  rM.active && rM.quit(), eA.pause.classList.add(`hidden`), Y = e, zk = t, Bk = `easy`, fk.setStage(Vk), await Bj();
 }
 function _P(e) {
   Z || (rM.active && rM.quit(), X?.dispose(), X = null, eA.pause.classList.add(`hidden`), Y = `modi`, rM.start({

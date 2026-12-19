@@ -33,3 +33,4 @@ dist/
 /public/assets/*.js.map
 /public/assets/attack-rules.js
 /public/assets/hud-writes.js
+/public/assets/local-lineup.js

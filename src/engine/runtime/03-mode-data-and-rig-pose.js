@@ -26,13 +26,7 @@ function oo() {
     dance: e.dance
   }));
 }
-var so = e => {
-    if (__fkProd && r.length) {
-      let t = r.indexOf(e);
-      return r[(t + 1 + r.length) % r.length];
-    }
-    return e === `modi` ? `rahul` : `modi`;
-  },
+var so = nextLocalFighter,
   co = {
     name: `Coins`,
     one: `coin`,

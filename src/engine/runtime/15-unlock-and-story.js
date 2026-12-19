@@ -1103,17 +1103,15 @@ function Lk(e, t, n = 1) {
   for (let e = 0; e < Ik; e++) g.data.set(f.subarray((319 - e) * Ik * 4, (Ik - e) * Ik * 4), e * Ik * 4);
   return h.putImageData(g, 0, 0), m.toDataURL(`image/png`);
 }
+const Vk = LOCAL_STAGE;
 var Rk = `title`,
-  Y = __fkProd ? r[0] ?? `modi` : `modi`,
+  Y = r[0],
   zk = so(Y),
   Bk = `normal`,
-  Vk = "pcce",
   Hk = r.filter(t => t !== `mbapu` && !xa.includes(t) && !e.includes(t)),
   Uk = new qT(() => Hk),
   Wk = null,
   Gk = null,
-  Kk = [`sansad`, `jantar`, `road`],
-  qk = e => !Z && e === "road" ? "pcce" : Kk[(Kk.indexOf(e) + 1) % Kk.length],
   X = null,
   Z = null,
   Jk = null,

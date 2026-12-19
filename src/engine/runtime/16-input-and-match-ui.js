@@ -175,7 +175,7 @@ AA(kA.get().kohinoor_claimed), kA.onChange = () => {
 }, window.addEventListener(`storage`, () => {
   Object.assign(EA, ur()), EA.unlocked = !0, kA.reload();
 });
-var jA = e => e !== `mbapu` || EA.unlocked,
+var jA = isLocalFighter,
   MA = () => r.filter(jA);
 function NA(e, t, n, i = r) {
   let a = i.length,
@@ -190,6 +190,7 @@ var PA = (e, t = !0) => {
   return (r.length ? r : n)[Math.floor(Math.random() * (r.length || n.length))];
 };
 function FA(e) {
+  if (!isLocalFighter(e)) return;
   if (Z) {
     if ($.ready || e === $.friendPick) return;
     Y = e, jM();
@@ -223,15 +224,11 @@ function zA(e) {
   }), t;
 }
 function BA() {
-  let t = (e, t, n, r = LA) => {
-    let i = RA(`div`, `cs-row ${e}`),
-      a = RA(`div`, `cs-grid`);
-    for (let e of n) a.append(zA(e));
-    i.append(RA(`span`, `cs-row-label`, t), a), r.append(i);
-  };
-  t(`ch1`, `CHAPTER 1 · SANSAD`, [...r.filter(t => !e.includes(t)), `random`]);
-  let n = RA(`div`, `cs-later`);
-  LA.append(n), t(`ch2`, `CHAPTER 2 · OPERATION KOHINOOR`, xa, n), e.length && t(`ch3`, `CHAPTER 3 · AGLA NETA KAUN?`, e, n);
+  const row = RA("div", "cs-row ch1");
+  const grid = RA("div", "cs-grid");
+  for (const id of r) grid.append(zA(id));
+  row.append(RA("span", "cs-row-label", "FIGHTERS"), grid);
+  LA.replaceChildren(row);
 }
 BA();
 function VA() {
@@ -247,7 +244,8 @@ function UA(e, t) {
   e.querySelector(`.plate-super`).textContent = r ? `SUPER · ${n?.superName ?? ``} + ✨ ${r.name}` : n?.superName ? `SUPER · ${n.superName}` : ``, r && dj(r.id);
 }
 function WA() {
-  Z && Ta(Y) && !kA.canPlayAs(Y).ok && (Y = __fkProd ? r[0] ?? `modi` : `modi`), !Z && Ta(zk) && !kA.canFight(zk).ok && (zk = so(Y)), !Z && !jA(zk) && (zk = NA(zk, 1, Y, MA())), kA.isUnlocked(Y) || (Y = __fkProd ? r[0] ?? `modi` : `modi`);
+  if (!isLocalFighter(Y)) Y = r[0];
+  if (!isLocalFighter(zk) || zk === Y) zk = so(Y);
   let e = vA();
   Z && (IA = `p1`), document.body.classList.toggle(`online`, !!Z), document.body.classList.toggle(`guest`, Z?.role === `guest`), eA.select.classList.toggle(`picking-p2`, !Z && IA === `p2`), document.querySelectorAll(`[data-side]`).forEach(e => {
     let t = e.dataset.side === IA;
@@ -513,7 +511,7 @@ var jj = null,
   },
   Fj = () => Rk === `select` && !Z && !Q && !rM.active && !Wk && !oA && !mj && !Mj;
 async function Ij(e) {
-  let t = Zo.find(t => t.id === e && !So(t.id));
+  let t = Zo.find(t => t.id === e && isLocalFighter(t.char) && !So(t.id));
   !t || !Fj() ? t && Rm(`That can't be tried right now. Head back to the fighter select screen first.`, `info`, 3e3) : (Mj = {
     style: t,
     prev: {
@@ -525,7 +523,7 @@ async function Ij(e) {
     step: `arm`,
     t: 0,
     saw: !1
-  }, Y = t.char, zk = t.char === `modi` ? `rahul` : `modi`, Bk = `easy`, Vk = Pj[t.char] ?? (Ta(t.char) ? Ea[t.char].arena : "pcce"), fk.setStage(Vk), document.body.classList.add(`style-preview`), Nj.show(t.name), await Bj(), Mj && !X && Rj());
+  }, Y = t.char, zk = so(t.char), Bk = `easy`, fk.setStage(Vk), document.body.classList.add(`style-preview`), Nj.show(t.name), await Bj(), Mj && !X && Rj());
 }
 function Lj(e) {
   let t = Mj,
@@ -562,14 +560,16 @@ async function Vj() {
   Z && Rk === `select` && (await Bj());
 }
 async function Hj(e) {
+  if (!isLocalFighter(Y)) Y = r[0];
+  if (!isLocalFighter(zk) || zk === Y) zk = so(Y);
   J.unlock(), N && !jt() && Pt(), e || J.uiConfirm(), J.setTrack(`battle`), X?.dispose(), X = null, TA(`battle`), gj = performance.now();
-  let t = Z && $.friendPick ? $.friendPick : zk,
+  let t = Z && isLocalFighter($.friendPick) ? $.friendPick : zk,
     n = t === Y ? so(Y) : t,
     r = zj && n === Sa[1];
   zj = !1;
   let i = !Z && !Q ? Wk : null,
     a = i ? AT(i.challenge.twist) : null,
-    o = !Z && !i && !Mj && n !== `mbapu` && Y !== `mbapu` && mr(EA);
+    o = false;
   o && J.preloadClips([Xn]), J.preloadClips([Y, n].flatMap(e => qn[e] ?? [])), !Z && n === `mbapu` && J.preloadClips([Xn, nr, Jn]);
   let s = performance.now(),
     [c, l] = await Promise.all([_j(Zp(Y, ok), vj, !1), _j(Zp(n, ok), vj, !1), ...(o ? [Zp(`mbapu`, ok)] : []), dj(Mj?.style.id)]);
@@ -788,7 +788,7 @@ q(`#plate-p1`).addEventListener(`click`, () => {
   });
 }), document.querySelectorAll(`[data-stage]`).forEach(e => {
   e.addEventListener(`click`, () => {
-    Z?.role === `guest` || Q || (Vk = e.dataset.stage, J.uiSelect(), Z && jM(), WA());
+    Z?.role === `guest` || Q || (J.uiSelect(), Z && jM(), WA());
   });
 }), document.querySelector(`#fight-btn`).addEventListener(`click`, ij), document.querySelector(`#cine-skip`).addEventListener(`click`, () => X?.skipCinema());
 for (let e of [`#budget-meter`, `#touch-budget`]) document.querySelector(e).addEventListener(`click`, e => {
@@ -819,7 +819,7 @@ function tM() {
   return a.putImageData(o, 0, 0), i.toDataURL(`image/jpeg`, .86);
 }
 async function nM(e, t) {
-  X?.dispose(), X = null, zk = e, Vk = Ea[e].arena, fk.setStage(Vk), J.setTrack(`battle`), J.preloadClips([Y, e].flatMap(e => qn[e] ?? []));
+  X?.dispose(), X = null, zk = e, fk.setStage(Vk), J.setTrack(`battle`), J.preloadClips([Y, e].flatMap(e => qn[e] ?? []));
   let [n, r] = await Promise.all([Zp(Y, ok), Zp(e, ok), fA(e)]);
   if (!n || !r || !rM.active) return !1;
   let [, i] = await Promise.all([cj([Y, e]), fj(As(Y))]);
@@ -1091,11 +1091,11 @@ window.addEventListener(`pagehide`, e => {
   if (qs() || dT()) return;
   e === `KeyN` && (J.toggleMute(), sM()), e === `KeyM` && uM(), e === `KeyB` && X?.callBudget();
   let t = !!document.querySelector(`.support-overlay`) || !!document.activeElement?.closest(`#title-signin, #account-btn`);
-  if (Rk === `title` && FN && !t && (e === `Enter` || e === `Space`)) J.unlock(), J.uiConfirm(), J.setTrack(`background`), TA(`select`), WA();else if (Rk === `ranked` && e === `Escape`) q(`#rk-back`).click();else if (Rk === `select` && Z) (e === `ArrowLeft` || e === `KeyA`) && FA(NA(Y, -1, $.friendPick)), (e === `ArrowRight` || e === `KeyD`) && FA(NA(Y, 1, $.friendPick)), e === `KeyT` && Z.role === `host` && !Q && (Vk = qk(Vk), jM()), WA(), e === `Enter` && ij(), e === `Escape` && HM();else if (Rk === `select` && !QA.classList.contains(`hidden`)) (e === `Escape` || e === `Enter`) && $A(!1);else if (Rk === `select`) {
+  if (Rk === `title` && FN && !t && (e === `Enter` || e === `Space`)) J.unlock(), J.uiConfirm(), J.setTrack(`background`), TA(`select`), WA();else if (Rk === `ranked` && e === `Escape`) q(`#rk-back`).click();else if (Rk === `select` && Z) (e === `ArrowLeft` || e === `KeyA`) && FA(NA(Y, -1, $.friendPick)), (e === `ArrowRight` || e === `KeyD`) && FA(NA(Y, 1, $.friendPick)), WA(), e === `Enter` && ij(), e === `Escape` && HM();else if (Rk === `select` && !QA.classList.contains(`hidden`)) (e === `Escape` || e === `Enter`) && $A(!1);else if (Rk === `select`) {
     let t = `${Y}|${zk}|${Bk}|${Vk}`,
-      n = [...r, ...(__fkProd ? [] : xa.filter(e => kA.isUnlocked(e)))],
-      i = [...MA(), ...(__fkProd ? [] : xa.filter(e => kA.canFight(e).ok))];
-    (e === `ArrowLeft` || e === `KeyA`) && FA(NA(Y, -1, null, n)), (e === `ArrowRight` || e === `KeyD`) && FA(NA(Y, 1, null, n)), (e === `ArrowUp` || e === `KeyW`) && (zk = NA(zk, -1, Y, i)), (e === `ArrowDown` || e === `KeyS`) && (zk = NA(zk, 1, Y, i)), e === `Digit1` && (Bk = `easy`), e === `Digit2` && (Bk = `normal`), e === `Digit3` && (Bk = `hard`), e === `KeyT` && (Vk = qk(Vk)), `${Y}|${zk}|${Bk}|${Vk}` !== t && J.uiSelect(), WA(), e === `Enter` && ij();
+      n = r,
+      i = MA();
+    (e === `ArrowLeft` || e === `KeyA`) && FA(NA(Y, -1, null, n)), (e === `ArrowRight` || e === `KeyD`) && FA(NA(Y, 1, null, n)), (e === `ArrowUp` || e === `KeyW`) && (zk = NA(zk, -1, Y, i)), (e === `ArrowDown` || e === `KeyS`) && (zk = NA(zk, 1, Y, i)), e === `Digit1` && (Bk = `easy`), e === `Digit2` && (Bk = `normal`), e === `Digit3` && (Bk = `hard`), `${Y}|${zk}|${Bk}|${Vk}` !== t && J.uiSelect(), WA(), e === `Enter` && ij();
   } else Rk === `result` ? (e === `Enter` && (Z ? LM() : ij()), e === `Escape` && Zj()) : Rk === `battle` && e === `Escape` && (rM.inCutscene ? rM.skip() : Xj());
 };
 var bM = q(`#net-badge`),
@@ -1113,12 +1113,12 @@ var TM = {
       if (Q && e.mm !== Q.match.id) {
         if (Q.phase === `done`) return;
         DM(`ranked: the other side is not our matched opponent`), mN(`That wasn’t your matched opponent.`, `disconnect`);
-      } else $.friendPick = e.pick, bj.friendCan = e.ld === 1, $.friendHas = typeof e.has == `string` ? e.has.slice(0, 80) : null, $.friendBusy = e.dl === 1, MM(e.pick, e.style, e.pass), $.friendReady = e.ready, PM(e.name, e.avatar), Rk === `result` && FM(e.ready), Z?.role === `guest` && e.stage && e.stage !== Vk && (Vk = e.stage), Y === e.pick && (Z?.role === `guest` || e.ready) && (Y = NA(Y, 1, e.pick), $.ready = !1, jM()), mA(e.pick), Rk === `select` && WA(), Oj();
+      } else $.friendPick = e.pick, bj.friendCan = e.ld === 1, $.friendHas = typeof e.has == `string` ? e.has.slice(0, 80) : null, $.friendBusy = e.dl === 1, MM(e.pick, e.style, e.pass), $.friendReady = e.ready, PM(e.name, e.avatar), Rk === `result` && FM(e.ready), Y === e.pick && (Z?.role === `guest` || e.ready) && (Y = NA(Y, 1, e.pick), $.ready = !1, jM()), mA(e.pick), Rk === `select` && WA(), Oj();
     },
     onStart: e => {
       if (!Z || Z.role !== `guest`) return;
       let t = Array.isArray(e.styles) ? e.styles : [];
-      OM.start = [typeof t[0] == `string` ? t[0] : null, typeof t[1] == `string` ? t[1] : null], Y = e.guest, $.friendPick = e.host, Vk = e.stage, fk.setStage(Vk), bj.friendLoaded = !1, Vj();
+      OM.start = [typeof t[0] == `string` ? t[0] : null, typeof t[1] == `string` ? t[1] : null], Y = e.guest, $.friendPick = e.host, fk.setStage(Vk), bj.friendLoaded = !1, Vj();
     },
     onLoaded: () => {
       bj.friendLoaded = !0, Aj();
@@ -1267,7 +1267,7 @@ function LM() {
   X?.dispose(), X = null, Z && (Z.battle = null), $.ready = !1, xM.classList.add(`hidden`), bM.classList.add(`hidden`), eA.pause.classList.add(`hidden`), J.setTrack(`background`), TA(`select`), jM(), WA();
 }
 function RM(e) {
-  if (Vk === "pcce") Vk = "sansad";
+  
   Z = e, EN?.reset(), $.ready = !1, $.friendPick = null, $.friendStyle = null, Object.assign(OM, {
     mine: null,
     mineKey: ``,
@@ -1346,7 +1346,7 @@ function KM(e, t) {
     selfGone: !1,
     selfGoneAt: 0,
     selfBackAt: 0
-  }, document.body.classList.add(`ranked`), q(`#online-leave`).textContent = `LEAVE`, t.role === `host` && (Vk = Kk[Math.floor(Math.random() * Kk.length)], fk.setStage(Vk)), RM(e), $.friend = Dd(t.opp.name, t.opp.avatar), jM(), WA();
+  }, document.body.classList.add(`ranked`), q(`#online-leave`).textContent = `LEAVE`, t.role === `host` && fk.setStage(Vk), RM(e), $.friend = Dd(t.opp.name, t.opp.avatar), jM(), WA();
   let n = ow(t.earlier);
   Rm(`Ranked match vs @${t.opp.name}${n ? ` (${n})` : ``}. Pick your neta!`, `info`, 3200, fighterPortraits[t.opp.avatar]);
 }

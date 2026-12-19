@@ -42,7 +42,8 @@
     "chunks/vesuvio.js": "vesuvio-Ci-_uBA-.js",
     "chunks/visaRejected.js": "visaRejected-BMRSNSvq.js",
     "rules/attack-rules.js": "attack-rules.js",
-    "rules/hud-writes.js": "hud-writes.js"
+    "rules/hud-writes.js": "hud-writes.js",
+    "rules/local-lineup.js": "local-lineup.js"
   },
   "css": {
     "styles/game.css": "main-DMmy6fBF.css"
