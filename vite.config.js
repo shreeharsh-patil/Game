@@ -1,5 +1,6 @@
 import path from 'node:path';
 import {defineConfig} from 'vite';
+import {compressedPreview} from './tools/compressed-preview.mjs';
 import {projectRoot,writeGameSource} from './tools/compile-runtime.mjs';
 
 function rebuildEditableEngine(){
@@ -27,7 +28,7 @@ function rebuildEditableEngine(){
 
 export default defineConfig({
   base:'/',
-  plugins:[rebuildEditableEngine()],
+  plugins:[rebuildEditableEngine(),compressedPreview()],
   build:{
     modulePreload:{polyfill:false},
     // Three.js and the decoder stay independently versioned.

@@ -16,7 +16,7 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      for (const name of await caches.keys()) if (name !== CACHE) await caches.delete(name);
+      for (const name of await caches.keys()) if (name !== CACHE && name.startsWith('ss-files-')) await caches.delete(name);
       const cache = await caches.open(CACHE);
       const marker = new Request('/__build');
       const prev = await cache.match(marker);
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
         event.waitUntil(
           (async () => {
             // Older versions of the same file are dead weight now.
-            for (const old of await cache.keys()) {
+            for (const old of await cache.keys(url.pathname, { ignoreSearch: true, ignoreVary: true })) {
               const o = new URL(old.url);
               if (o.pathname === url.pathname && o.search !== url.search) await cache.delete(old);
             }

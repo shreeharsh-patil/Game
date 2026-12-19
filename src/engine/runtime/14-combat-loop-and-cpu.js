@@ -1,3 +1,4 @@
+import {setHudText,setHudAttribute,setHudPercent} from './hud-writes.js';
 /* Recovered game source. Shared bindings follow files.json order. */
 var VD = [`easy`, `normal`, `hard`],
   HD = 7.8,
@@ -1334,20 +1335,20 @@ var VD = [`easy`, `normal`, `hard`],
       for (let t of [0, 1]) this.sides[this.panel(t)].wins.forEach((n, r) => n.classList.toggle(`on`, r < e[t]));
     }
     update(e, t, n, r = [!0, !0]) {
-      this.timer.textContent = String(Math.ceil(t)), this.timer.classList.toggle(`low`, t <= 10);
+      setHudText(this.timer, String(Math.ceil(t))), this.timer.classList.toggle(`low`, t <= 10);
       for (let t of [0, 1]) {
         let i = e[t],
           a = this.sides[this.panel(t)],
           o = i.maxHp ?? 100,
           s = Math.max(0, i.hp);
-        this.trail[t] > s ? this.trail[t] = Math.max(s, this.trail[t] - n * 30) : this.trail[t] = s, a.fill.style.width = `${s / o * 100}%`, a.fill.classList.toggle(`danger`, s < o * .3), a.trail.style.width = `${this.trail[t] / o * 100}%`;
+        this.trail[t] > s ? this.trail[t] = Math.max(s, this.trail[t] - n * 30) : this.trail[t] = s, setHudPercent(a.fill, s / o * 100), a.fill.classList.toggle(`danger`, s < o * .3), setHudPercent(a.trail, this.trail[t] / o * 100);
         let c = i.meter / 100;
-        a.meter.style.width = `${c * 100}%`;
+        setHudPercent(a.meter,c*100);
         let l = i.meter >= 100,
           u = l && r[t];
         a.meter.parentElement.classList.toggle(`ready`, l);
         let d = u && t === this.youSide && this.styleName && !document.documentElement.classList.contains(`touch`);
-        a.meterLabel.textContent = d ? `READY! L super · O ✨ style` : u ? `SHAKTI READY!` : l ? `SHAKTI FULL · WAIT` : `SHAKTI`, t === this.youSide && (this.styleName && (!this.stylePlaced || ++this.placeTick % 30 == 0) && this.placeStyleButton(), this.touchSuper?.classList.toggle(`ready`, u), this.touchStyle?.classList.toggle(`ready`, u && !!this.styleName), this.touchSuper?.setAttribute(`aria-disabled`, String(!u)), this.touchStyle?.setAttribute(`aria-disabled`, String(!(u && this.styleName))));
+        setHudText(a.meterLabel, d ? `READY! L super · O ✨ style` : u ? `SHAKTI READY!` : l ? `SHAKTI FULL · WAIT` : `SHAKTI`), t === this.youSide && (this.styleName && (!this.stylePlaced || ++this.placeTick % 30 == 0) && this.placeStyleButton(), this.touchSuper?.classList.toggle(`ready`, u), this.touchStyle?.classList.toggle(`ready`, u && !!this.styleName), setHudAttribute(this.touchSuper,`aria-disabled`,String(!u)), setHudAttribute(this.touchStyle,`aria-disabled`,String(!(u && this.styleName))));
         let f = this.panel(t);
         this.comboTimers[f] -= n, this.comboTimers[f] <= 0 && a.combo.classList.remove(`show`);
       }

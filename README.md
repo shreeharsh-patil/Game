@@ -55,3 +55,19 @@ Local character selection, stages, controls, and CPU fights run without a
 separate game server. Private APIs for sign-in, purchases, matchmaking, and
 account sync are not part of the browser source and have not been reconstructed.
 This project is kept local.
+
+## Performance checks
+
+The engine module begins downloading with the React shell. The title menu no
+longer waits for the first match's shader warm-up, and the match entry still
+waits for those shaders before play. Portrait textures load when selected.
+The local preview serves Brotli copies of text assets to browsers that accept
+them, and the service worker caches versioned assets for repeat visits.
+Repeated fight HUD text and ARIA writes are skipped if nothing changed.
+
+In one paired cold Chromium run (55 ms latency, about 20 Mbit/s, software
+WebGL), the picker opened in 7.3 s instead of 19.2 s. Script and stylesheet
+transfer fell from 767 KB to 711 KB. The first fight was ready in 49 s versus
+51 s in that test. The sampled active-fight HUD went from 21 text mutations
+to 0. These measurements describe that test setup, not a guaranteed FPS or
+load time on other devices.

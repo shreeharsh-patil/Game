@@ -46,14 +46,15 @@ function gA() {
   for (let e of r) {
     if (!qp(e)) continue;
     let t = $p(fighterProfiles[e]);
-    hA[e] = t, uk.add(t.root);
+    hA[e] = t, uk.add(t.root), $k[e] && t.setFacePhoto($k[e]);
   }
   CA();
 }
 async function _A(e) {
   if (!(await Zp(e, ok)) || hA[e]) return;
   let t = $p(fighterProfiles[e]);
-  hA[e] = t, uk.add(t.root), $k[e] && t.setFacePhoto($k[e]), CA();
+  hA[e] = t, uk.add(t.root), $k[e] ? t.setFacePhoto($k[e]) : void loadPreviewPortrait(e);
+  CA();
 }
 function vA() {
   return Z ? $.friendPick : zk;

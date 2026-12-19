@@ -357,29 +357,37 @@ Nc();
 var IN = YO().then(() => {
   FN = !0, J.unlock();
 });
+const pendingPreviewPortraits = new Map();
+function loadPreviewPortrait(id) {
+  if ($k[id]) return Promise.resolve($k[id]);
+  if (pendingPreviewPortraits.has(id)) return pendingPreviewPortraits.get(id);
+  const url = fighterProfiles[id]?.facePhoto;
+  if (!url) return Promise.resolve(null);
+  const pending = pp(url).then(texture => {
+    if (texture) { $k[id] = texture; hA[id]?.setFacePhoto(texture); }
+    return texture;
+  }).finally(() => pendingPreviewPortraits.delete(id));
+  pendingPreviewPortraits.set(id,pending);
+  return pending;
+}
 async function LN() {
   let e = [Y, zk].filter(e => r.includes(e));
-  await Kp(ok, e), J.preloadCommon(), J.setTrack(`intro`), J.unlock(), NN(.62, .72), gA();
-  let t = async e => {
-    let t = await pp(fighterProfiles[e].facePhoto);
-    t && ($k[e] = t, hA[e]?.setFacePhoto(t));
-  };
-  await Promise.all(e.map(t));
+  // Portrait and body geometry are independent requests; start them together.
+  const startingPortraits = Promise.all(e.map(loadPreviewPortrait));
+  await Kp(ok, e);
+  J.preloadCommon(); J.setTrack(`intro`); J.unlock(); NN(.62, .72); gA();
+  await startingPortraits;
   for (let e of r) fighterPortraits[e] || (fighterPortraits[e] = `${Xk}faces/${e}.webp${Zk}`);
   NN(.72, .97);
-  try {
-    let e = performance.now();
-    await cj([Y, zk].filter(e => r.includes(e))), console.info(`[perf] initial moves prewarmed in ${Math.round(performance.now() - e)} ms`);
-  } catch (e) {
-    console.warn(`[perf] prewarm failed`, e);
-  }
+  const warmInitialMatch = () => cj(e).catch(error => console.warn(`[perf] prewarm failed`, error));
+  let n = new URLSearchParams(location.search).get(`room`);
+  if (n) await warmInitialMatch();
   for (let e of xa) if (!Ea[e].facePhoto && qp(e)) try {
     fighterPortraits[e] = Lk(e, void 0);
   } catch (t) {
     console.warn(`[portrait]`, e, t);
   }
-  NN(1, 1), AN = 1, kN && (kN.style.transform = `scaleX(1)`), window.clearInterval(PN), await new Promise(e => setTimeout(e, 250)), eA.loading.classList.add(`hidden`);
-  for (let n of r) e.includes(n) || t(n);
+  NN(1, 1), AN = 1, kN && (kN.style.transform = `scaleX(1)`), window.clearInterval(PN), eA.loading.classList.add(`hidden`);
   document.querySelectorAll(`[data-portrait]`).forEach(e => {
     let t = e.dataset.portrait;
     fighterPortraits[t] && (e.src = fighterPortraits[t], e.alt = fighterProfiles[t]?.name ?? t);
@@ -387,17 +395,28 @@ async function LN() {
     load_sec: Math.round(performance.now() / 100) / 10,
     device: N ? `mobile` : `desktop`
   });
-  let n = new URLSearchParams(location.search).get(`room`);
   n || (await IN, await Nf()), window.addEventListener(`profile-change`, () => {
     Z && jM(), Rk === `select` && WA(), AA(kA.get().kohinoor_claimed);
   }), zd(e => fighterPortraits[e] ?? ``, () => {
     let e = af();
     return e && e !== `Player` ? e : null;
-  }), TA(`title`), n && (await IN, q(`#on-code`).value = n.toUpperCase(), VM(n));
+  });
+  TA(`title`);
+  if (n) { await IN; q(`#on-code`).value = n.toUpperCase(); VM(n); }
+  else {
+    // Shader warm-up is shared with the fight preflight but should not block the menu.
+    const onIdle = () => { if (!document.hidden && (Rk === `title` || Rk === `select`)) void warmInitialMatch(); };
+    if (typeof requestIdleCallback === `function`) requestIdleCallback(onIdle,{timeout:1500});
+    else setTimeout(onIdle,600);
+  }
 }
-LN(), `serviceWorker` in navigator && window.addEventListener(`load`, () => {
-  navigator.serviceWorker.register(`${Xk}sw.js?b=20261217a-deepam-1-books-shade-1-eclipse2-hair1-hetav-v1413-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fefe174528-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2-source-__ENGINE_REV__`).catch(e => console.warn(`[sw]`, e));
-});
+LN();
+if (`serviceWorker` in navigator) {
+  const register = () => { navigator.serviceWorker.register(`${Xk}sw.js?b=20261217a-deepam-1-books-shade-1-eclipse2-hair1-hetav-v1413-kenneth-v1424-tx2-supers5-pose1-abhishek-v1435-creamko-fit2-aryan-v1443-tushar-v1454-pcce-fefe174528-softglow1-dwayne-v1520-fit2-dhruv_singer-v1524-mic2-source-__ENGINE_REV__`).catch(e => console.warn(`[sw]`, e)); };
+  // The React entry imports the engine dynamically; load may already have fired.
+  if (document.readyState === `complete`) register();
+  else window.addEventListener(`load`, register, {once:true});
+}
 var RN = new Te();
 RN.connect(document);
 var zN = 0,
@@ -440,7 +459,7 @@ function $N(e) {
   let t = ZN(e, Rk === `battle` || Rk === `result` && !!X);
   if (e < WN - 1) return;
   WN = Math.max(WN + t, e - t);
-  let n = N && jt();
+  let n = document.hidden || (N && jt());
   if (!n && Ak && (Mk || !N || e - jk > 200) && Pk(), ck.isContextLost()) return;
   RN.update();
   let r = Math.min(.05, RN.getDelta());

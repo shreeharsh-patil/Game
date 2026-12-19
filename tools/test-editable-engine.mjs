@@ -26,6 +26,6 @@ test('a fighter source edit changes the built engine and versioned browser entry
   const live=fs.readFileSync(path.join(projectRoot,'public/assets/main-_enmwo5C.js'),'utf8');
   assert(engine.includes(after));
   assert(!live.includes(after));
-  assert.equal(html.split('-source-'+version).length,3);
+  assert.equal(html.split('-source-'+version).length,4);
   assert(!fs.readFileSync(path.join(projectRoot,'index.html'),'utf8').includes(version));
 });

@@ -20,7 +20,7 @@ export function compileGameSource(root=projectRoot,{overrides=new Map()}={}){
   const read=(relative)=>norm(overrides.get(relative)??fs.readFileSync(path.join(root,engineDirectory,relative),'utf8'));
   const manifest=JSON.parse(read('files.json'));
   const html=read('document.html');
-  if(html.split(marker).length!==3)throw new Error('Expected a matched engine URL and import map alias');
+  if(html.split(marker).length!==4)throw new Error('Expected the same engine URL in its import map, entry, and preload');
   const gameSections=manifest.runtimeOrder.map(name=>[name,read(name)]);
   const chunkSources=Object.entries(manifest.chunks).map(([name,file])=>[name,file,read(name)]);
   const cssSources=Object.entries(manifest.css).map(([name,file])=>[name,file,read(name)]);

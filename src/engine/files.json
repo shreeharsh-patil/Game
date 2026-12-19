@@ -41,7 +41,8 @@
     "chunks/types.js": "types-BcWGTVRW.js",
     "chunks/vesuvio.js": "vesuvio-Ci-_uBA-.js",
     "chunks/visaRejected.js": "visaRejected-BMRSNSvq.js",
-    "rules/attack-rules.js": "attack-rules.js"
+    "rules/attack-rules.js": "attack-rules.js",
+    "rules/hud-writes.js": "hud-writes.js"
   },
   "css": {
     "styles/game.css": "main-DMmy6fBF.css"
