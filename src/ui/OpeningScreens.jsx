@@ -35,19 +35,6 @@ export function OpeningScreens() {
             {"Pick your fighter and take on the CPU at PCCE Goa."}
           </p>
           <span className="note-line">An unofficial campus fighting game. Not affiliated with or endorsed by PCCE.</span>
-          <nav className="site-links" aria-label="About the game">
-            <a href="/about.html">About</a>
-            {" · "}
-            <a href="/how-to-play.html">How to play</a>
-            {" · "}
-            <a href="/fighters.html">Fighters</a>
-            {" · "}
-            <a href="/faq.html">FAQ</a>
-            {" · "}
-            <a href="/privacy.html">Privacy</a>
-            {" · "}
-            <a href="/contact.html">Contact</a>
-          </nav>
         </div>
       </div>
     </>
