@@ -570,6 +570,9 @@ requestAnimationFrame($N), [`localhost`, `127.0.0.1`].includes(location.hostname
   get dailyRun() {
     return Wk;
   },
+  menuPreviews: () => Object.entries(hA)
+    .filter(([, preview]) => preview.root.visible)
+    .map(([id, preview]) => ({id, x: preview.root.position.x})),
   get picks() {
     return {
       selected: Y,

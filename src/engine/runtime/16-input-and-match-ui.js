@@ -59,8 +59,7 @@ async function _A(e) {
 function vA() {
   return Z ? $.friendPick : zk;
 }
-var yA = [`didi`, `yogi`, `ravi`, `akhilesh`, `amit`, `lalu`, `dhruv`, `vijay`, `nitin`, `trump`],
-  bA = new de(),
+var bA = new de(),
   xA = new O();
 function SA(e) {
   let t = document.querySelector(`#select .cs-panel`)?.getBoundingClientRect(),
@@ -79,46 +78,25 @@ window.addEventListener(`resize`, () => {
   Rk === `select` && requestAnimationFrame(() => CA());
 });
 function CA() {
-  let t = Rk === `select`,
-    n = vA(),
-    i = MA().filter(e => qp(e) && yA.includes(e)),
-    a = e => t && (e === Y || e === n),
-    o = [...r.filter(t => !e.includes(t)), ...xa.filter(a), ...e.filter(a)];
-  for (let t of [...xa, ...e]) hA[t] && !o.includes(t) && (hA[t].root.visible = !1);
-  for (let e of o) {
-    !hA[e] && qp(e) && (hA[e] = $p(fighterProfiles[e]), uk.add(hA[e].root));
-    let r = hA[e];
-    if (r) {
-      if (!jA(e) && (!t || e !== Y && e !== n)) r.root.visible = !1;else if (!qp(e)) r.root.visible = !1;else if (r.root.visible = Rk === `title` || t && (e === Y || e === n), t) {
-        let t = e === Y,
-          n = SA(N ? 1.4 : 1.2);
-        r.setTransform(t ? -n : n, 0, t ? 1 : -1, 0, .5);
-      } else if (yA.includes(e)) {
-        let t = i.indexOf(e);
-        if (i.length >= 5 || i.length === 4 && i.some(e => e === `ravi` || e === `lalu`)) {
-          let e = t / (i.length - 1) * 2 - 1;
-          r.setFree(e * 1.85, 0, -.45 - .45 * (1 - Math.abs(e)), -e * .28);
-        } else if (i.length === 4) {
-          let t = {
-            didi: [-1.3, -.4, .24],
-            yogi: [-.43, -.7, .08],
-            nitin: [.43, -.7, -.08],
-            trump: [1.3, -.4, -.24]
-          }[e];
-          r.setFree(t[0], 0, t[1], t[2]);
-        } else if (i.length === 3) {
-          let e = [[-.95, -.4, .22], [0, -.7, 0], [.95, -.4, -.22]][t];
-          r.setFree(e[0], 0, e[1], e[2]);
-        } else if (i.length === 2) {
-          let e = t === 0 ? -.5 : .55;
-          r.setFree(e, 0, -.4, t === 0 ? .18 : -.18);
-        } else i.length === 1 && r.setFree(0, 0, -.4, 0);
-      } else {
-        let t = i.length > 0 ? 1.75 : 1.1;
-        r.setTransform(e === `modi` ? -t : t, 0, e === `modi` ? 1 : -1, 0, .6);
-      }
+  // The title has a fixed left/right cast, independent of loaded assets and match picks.
+  const onTitle = Rk === `title`;
+  const onSelect = Rk === `select`;
+  const ids = onTitle ? r.slice(0, 2) : onSelect ? [Y, vA()] : [];
+  for (const preview of Object.values(hA)) preview.root.visible = false;
+  const spread = onTitle ? 1.6 : onSelect ? SA(N ? 1.4 : 1.2) : 0;
+  ids.forEach((id, index) => {
+    if (!id || (index === 1 && id === ids[0]) || !qp(id)) return;
+    if (!hA[id]) {
+      const preview = $p(fighterProfiles[id]);
+      hA[id] = preview;
+      uk.add(preview.root);
+      if ($k[id]) preview.setFacePhoto($k[id]);
     }
-  }
+    const side = index === 0 ? -1 : 1;
+    const preview = hA[id];
+    preview.setTransform(side * spread, 0, -side, 0, onTitle ? .7 : .5);
+    preview.root.visible = true;
+  });
 }
 var wA = !1;
 function TA(e) {
