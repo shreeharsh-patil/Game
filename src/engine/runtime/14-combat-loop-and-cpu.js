@@ -80,7 +80,11 @@ var VD = [`easy`, `normal`, `hard`],
     }
     dispose() {
       this.ctx.input.styleSuperOn = !1, this.ctx.hud.setStyleSuper(null);
-      for (let e of this.rigs) this.ctx.scene.remove(e.root), e.dispose?.();
+      for (let e of this.rigs) {
+        disposeSpecialTrails(e);
+        this.ctx.scene.remove(e.root);
+        e.dispose?.();
+      }
       this.chaiwalaLeft || this.chaiwala.dispose(), this.grapple?.dispose(), this.grapple = null, this.cow?.dispose(), this.cow = null, this.ctx.audio.stopLoop(.4), this.ctx.arena.setLeader(null, 0), this.ctx.arena.setBoredom(0), this.ctx.audio.stopClip(400), this.ctx.audio.silenceMusic(!1), this.ctx.hud.cinema(!1), this.entrance?.dispose(), this.entrance = null, this.endEntry(), this.superMove?.dispose(), this.superMove = null, this.endS400(), this.s400Hud?.dispose(), this.endFinisher(), this.ctx.cine?.setFighters([]), this.ctx.hud.setVignette(!1), this.ctx.arena.setMood(0), this.ctx.arena.setLook(null), BD(), this.ctx.hud.clearSay();
     }
     setPhase(e) {
@@ -1239,6 +1243,7 @@ var VD = [`easy`, `normal`, `hard`],
       } else this.dancer !== null && this.fighters[this.dancer].state === `victory` && (this.phase !== `roundOver` || this.phaseTime > .6) ? this.danceCamera(this.fighters[this.dancer]) : this.phase !== `super` && this.phase !== `grapple` && this.phase !== `entrance` && n.frameFight(o.x, s.x, o.y, s.y);
       this.entrance?.afterVisuals(), this.phase === `grapple` && this.grapple?.afterVisuals(), this.phase === `cow` && this.updateCow(t), this.updateChaiwala(t), this.phase !== `entrance` && this.updateCrowdMood(), this.ctx.news.update(e), i.update(this.time, e), r.update(t, n.camera), n.update(e), this.fighters.forEach((f, j) => {
         const rig = this.rigs[j];
+        trackSpecial(this, f, rig);
         HetavTrackAttack(f, rig, this.phase);
         if (f.char.id === "kenneth") KennethHold(rig, this.phase === "super" && this.superCaster === j);
       }), a.update(this.fighters, this.match.timer, e, [this.superAllowed(0), this.superAllowed(1)]);

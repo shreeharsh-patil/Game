@@ -12,6 +12,7 @@
     "runtime/08-core-super-moves.js",
     "runtime/09-core-super-moves-continued.js",
     "runtime/10-core-super-finales.js",
+    "runtime/skill-motion.js",
     "runtime/11-custom-fighter-supers.js",
     "runtime/12-game-dialogs-and-settings.js",
     "runtime/13-combat-movement-and-scene.js",

@@ -14,11 +14,18 @@ function rh(e) {
   return th[e] ?? th.mbapu;
 }
 function ih(e, t, n) {
-  if (n < t.startup) return e.start + (e.hit - e.start) * (n / t.startup);
+  // Ease into the wind-up and snap through the last part of a special.
+  // The contact frame and active hold stay locked to the attack definition.
+  const special = t.id === "special1" || t.id === "special2";
+  if (n < t.startup) {
+    const u = n / t.startup;
+    return e.start + (e.hit - e.start) * (special ? u * (.68 + .32 * u) : u);
+  }
   let r = n - t.startup - t.active;
   if (r < 0) return e.hit;
   let i = qm(t) - t.startup - t.active;
-  return e.hit + (e.end - e.hit) * Math.min(1, r / Math.max(1, i));
+  const recovery = Math.min(1, r / Math.max(1, i));
+  return e.hit + (e.end - e.hit) * (special ? recovery * (1.36 - .36 * recovery) : recovery);
 }
 function ah(e) {
   if (e < oh) return {
