@@ -184,13 +184,14 @@ def _():
     d = 1.1; ringer = modes(d, 1080, [(1, 1, 1.5), (2.71, .7, 2), (5.1, .4, 3)]) * (.25 + .75 * np.exp(-28 * (T(d) % .055))) * np.minimum(1, (d - T(d)) / .25)
     return dict(flutter=flutter, hit=hit, bell=ringer)
 
-@skill("rishi")          # Litti Chokha Express: a cart bell, hot ghee, a steel plate
+@skill("rishi")          # Daddy's Special: Super Saiyan aura, charge, electric blue beam, blast
 def _():
-    cart = fit(*[at(bell(.7, 1480, 2.6) * .7, i * .2) for i in range(3)])
-    sizzle = (hiss(1.5, 3200, 12000) * .5 + grains(.95, 110, lambda: hiss(.006, 2500, 12000) * env(.006, .0003, 420) * rng.uniform(.3, 1))[:len(T(1.5))]) * swell(1.5, .25, .8, 1)
-    d = .75; spin = metal(d, 900, .7) * (.4 + .6 * np.abs(np.sin(2 * np.pi * line(d, (0, 7), (d, 15)) * T(d)))) * .5 + sweep(line(d, (0, 500), (d, 1300)), 350) * swell(d, .75) * .8
-    hit = fit(metal(1.1, 640, .55), metal(.8, 1130, .8) * .5, hiss(.2, 200, 1500) * env(.2, .004, 16), body(.3, 110, 13) * .8)
-    return dict(cart=cart, sizzle=sizzle, spin=spin, hit=room(hit, .4, .3))
+    d = 1.9; aura = (osc(line(d, (0, 58), (.72, 118), (d, 108)), "saw") * .45 + hiss(d, 180, 1200) * .5) * swell(d, .38, 1.4, 1.3)
+    charge = (osc(line(.75, (0, 140), (.75, 880)), "saw") * .45 + sweep(line(.75, (0, 320), (.75, 2200)), 380) * .6) * swell(.75, .9, 1.8)
+    beam = fit(osc(line(1.2, (0, 220), (.15, 330), (1.2, 260)) * (1 + .04 * np.sin(2 * np.pi * 44 * T(1.2))), "saw") * .5, hiss(1.2, 900, 7500) * .4) * swell(1.2, .12, .6, 1.2)
+    crackle = drive(grains(1.15, 160, lambda: hiss(.014, 1800, 11000) * env(.014, .0004, 240), lambda u: .6 + .4 * (1 - u)), 2.2)
+    hit = fit(body(.65, 68, 6) * 1.5, smack(.22, 400, 7500, 18) * 1.1, osc(line(.9, (0, 420), (.2, 95), (.9, 42))) * env(.9, .002, 4) * .7)
+    return dict(aura=aura, charge=charge, beam=beam, crackle=crackle, hit=room(hit, .55, .32))
 
 @skill("akash")          # Bowled Over: bat taps, a delivery, broken stumps, a thrown bat
 def _():
