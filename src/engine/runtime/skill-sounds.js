@@ -27,8 +27,8 @@ const skillScores = Object.freeze({
   ayush: [[1.00, "alarm"], [1.80, "alarm", 1, 1.12], [2.54, "alarm", 1.1, 1.26], [3.18, "fall"]],
   // three books, then the school bell
   deepam_schoolboy: [[.71, "flutter"], [.91, "flutter", 1, 1.12], [1.09, "flutter", 1.1, 1.24], [2.06, "bell", .7]],
-  // cart bell, hot ghee, spinning plate
-  rishi: [[.18, "cart", .8], [1.30, "sizzle"], [4.26, "spin"]],
+  // Daddy's Special: golden aura hum, charge-up, beam blast, electric crackle
+  rishi: [[.04, "aura", .75, 1, "bed"], [.14, "charge", .9, 1, "bed"], [.72, "beam", 1.15], [.84, "crackle", .95]],
   // two bat taps, delivery, bounce, stumps, and the bat goes flying
   akash: [[.98, "tap"], [1.52, "tap", 1, 1.08], [2.18, "ball"], [2.89, "pitch", 1.1], [3.56, "stumps", 1.2], [5.20, "whirl"]],
   // dribble, squeak, take-off, rim

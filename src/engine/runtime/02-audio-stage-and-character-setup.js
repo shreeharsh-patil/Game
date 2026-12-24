@@ -2528,16 +2528,16 @@ var ro = class {
       dance:{label:"SHOT!",colors:[14377118,16047017,10921016]}
     },
     rishi: {
-      id:"rishi", name:"Rishi", fullName:"Rishi", party:"Ghee Crew", accent:"#f7bd60",
+      id:"rishi", name:"Rishi", fullName:"Rishi", party:"Ghee Crew", accent:"#ffd53b",
       look:{...io,scale:1,glasses:false,beardStyle:"none",hair:2433069,top:3811891,pants:2500660,shoes:14538441},
       modelHeight:1,headScale:1,walkFwd:2.23,walkBack:1.76,jumpV:7.6,jumpVx:2.5,damageMul:1,fightClips:true,
       moveNames:{jab:"QUICK SERVE!",cross:"SECOND HELPING!",kick:"CANTEEN KICK!",uppercut:"HOT OFF THE GRILL!"},
-      superName:"LITTI CHOKHA EXPRESS",
-      superDesc:"Rishi pours extra ghee, offers the plate, then sends it flying.",
-      introLine:"Aaj ka special? Litti chokha.",
-      winLine:"Parcel bhi bana doon?",
+      superName:"Daddy's Special",
+      superDesc:"Rishi powers up into a golden Super Saiyan aura and fires a lightning-wrapped blue beam.",
+      introLine:"Ready for Daddy's Special?",
+      winLine:"Too fast. Too golden.",
       facePhoto:"faces/rishi.webp?v=rishi-relaxed-v2",
-      dance:{label:"EXTRA GHEE!",colors:[16235877,13788985,7266131]}
+      dance:{label:"SUPER GOLD!",colors:[16766267,5038335,16751104]}
     },
     ayush: {
       "id": "ayush",
